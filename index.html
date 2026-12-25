@@ -1,0 +1,2551 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <meta name="theme-color" content="#6d4c9e">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <title>Struk SPBU &amp; Pertamini 58mm</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-app: #F4F5FA;
+      --purple-dark: #6d4c9e;
+      --purple-main: #7c52ab;
+      --purple-accent: #9C4DCC;
+      --navy-bar: #0d3b8e;
+      --toggle-on: #3949AB;
+      --toggle-off: #CBD5E1;
+      --green-hdr: #159E48;
+      --text-main: #1E293B;
+      --text-muted: #64748B;
+      --card-radius: 18px;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: #DDE3EE;
+      color: var(--text-main);
+      display: flex;
+      justify-content: center;
+      min-height: 100vh;
+    }
+
+    /* Shell Mobile-First */
+    .app-shell {
+      width: 100%;
+      max-width: 460px;
+      min-height: 100vh;
+      background-color: var(--bg-app);
+      position: relative;
+      padding-bottom: 104px;
+      box-shadow: 0 0 32px rgba(13, 59, 142, 0.14);
+      overflow-x: hidden;
+    }
+
+    .tab-page {
+      display: none;
+      padding: 12px 12px 24px;
+    }
+    .tab-page.active {
+      display: block;
+      animation: fadeIn 0.16s ease;
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Header Kartu Ungu Gradien */
+    .purple-header {
+      background: linear-gradient(135deg, var(--purple-dark), var(--purple-main));
+      color: #FFFFFF;
+      border-radius: var(--card-radius);
+      padding: 14px 16px;
+      margin-bottom: 12px;
+      box-shadow: 0 6px 16px rgba(109, 76, 158, 0.30);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .purple-header .sub-label {
+      font-size: 11px;
+      opacity: 0.88;
+      font-weight: 500;
+      margin-bottom: 2px;
+    }
+    .purple-header .main-title {
+      font-size: 16px;
+      font-weight: 700;
+      line-height: 1.2;
+    }
+    .header-select {
+      background: rgba(255, 255, 255, 0.2);
+      color: #FFFFFF;
+      border: 1px solid rgba(255, 255, 255, 0.42);
+      border-radius: 12px;
+      padding: 8px 10px;
+      font-size: 12px;
+      font-weight: 600;
+      max-width: 175px;
+      outline: none;
+      cursor: pointer;
+    }
+    .header-select option {
+      color: #1E293B;
+      background: #FFFFFF;
+    }
+    .btn-circle-plus {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      border: 2px solid rgba(255, 255, 255, 0.85);
+      background: rgba(255, 255, 255, 0.18);
+      color: #FFFFFF;
+      font-size: 22px;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+    .btn-circle-plus:active { transform: scale(0.93); }
+
+    /* Kartu Putih Membulat */
+    .card {
+      background: #FFFFFF;
+      border-radius: var(--card-radius);
+      padding: 14px;
+      margin-bottom: 12px;
+      box-shadow: 0 2px 10px rgba(15, 23, 42, 0.05);
+      border: 1px solid rgba(226, 232, 240, 0.9);
+    }
+    .card-title {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--text-main);
+      margin: 0 0 10px 0;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    /* Bar Pemilih SPBU Cepat */
+    .spbu-box {
+      background: #F8FAFC;
+      border: 1.5px solid #CBD5E1;
+      border-radius: 14px;
+      padding: 10px 12px;
+    }
+    .spbu-badge {
+      display: inline-block;
+      background: #EDE9FE;
+      color: #5B21B6;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 6px;
+      margin-bottom: 3px;
+    }
+    .spbu-action-row {
+      display: grid;
+      grid-template-columns: 1.5fr 1fr;
+      gap: 8px;
+      margin-top: 10px;
+    }
+    .btn-cari-spbu {
+      background: linear-gradient(135deg, var(--purple-dark), var(--purple-main));
+      color: #FFFFFF;
+      border: none;
+      border-radius: 11px;
+      padding: 10px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+    }
+    .btn-tpl-quick {
+      background: #EEF2FF;
+      color: #3730A3;
+      border: 1px solid #C7D2FE;
+      border-radius: 11px;
+      padding: 10px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    /* Baris Form dengan Toggle Switch */
+    .toggle-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 7px 0;
+      border-bottom: 1px solid #F1F5F9;
+    }
+    .toggle-row:last-child { border-bottom: none; padding-bottom: 2px; }
+
+    .switch {
+      position: relative;
+      display: inline-block;
+      width: 46px;
+      height: 26px;
+      flex-shrink: 0;
+    }
+    .switch input { opacity: 0; width: 0; height: 0; }
+    .slider {
+      position: absolute;
+      cursor: pointer;
+      inset: 0;
+      background-color: var(--toggle-off);
+      transition: 0.2s;
+      border-radius: 26px;
+    }
+    .slider:before {
+      position: absolute;
+      content: "";
+      height: 20px;
+      width: 20px;
+      left: 3px;
+      bottom: 3px;
+      background-color: #FFFFFF;
+      transition: 0.2s;
+      border-radius: 50%;
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.25);
+    }
+    .switch input:checked + .slider { background-color: var(--toggle-on); }
+    .switch input:checked + .slider:before { transform: translateX(20px); }
+
+    .row-label {
+      width: 84px;
+      font-size: 13px;
+      font-weight: 600;
+      color: #1E293B;
+      flex-shrink: 0;
+      line-height: 1.2;
+    }
+    .row-input-wrap {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      min-width: 0;
+    }
+    .pill-input {
+      width: 100%;
+      border: 1.5px solid #94A3B8;
+      border-radius: 14px;
+      padding: 9px 11px;
+      font-size: 13px;
+      font-family: inherit;
+      color: #0F172A;
+      background: #FFFFFF;
+      outline: none;
+    }
+    .pill-input:focus { border-color: var(--purple-dark); }
+    .btn-mini {
+      background: #EDE9FE;
+      color: #5B21B6;
+      border: 1px solid #DDD6FE;
+      border-radius: 10px;
+      padding: 9px 10px;
+      font-size: 11px;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+    .btn-mini:active { transform: scale(0.95); }
+
+    /* Input Besar Rupiah & Liter */
+    .big-input-group { margin-bottom: 10px; }
+    .big-input-group label {
+      display: block;
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--text-muted);
+      margin-bottom: 4px;
+      padding-left: 4px;
+    }
+    .big-input {
+      width: 100%;
+      border: 1.5px solid #94A3B8;
+      border-radius: 16px;
+      padding: 13px 16px;
+      font-size: 19px;
+      font-weight: 700;
+      color: #0F172A;
+      outline: none;
+      font-family: inherit;
+    }
+    .big-input:focus {
+      border-color: var(--purple-dark);
+      box-shadow: 0 0 0 3px rgba(109, 76, 158, 0.16);
+    }
+
+    /* Chips Nominal Cepat */
+    .chip-row {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+      margin-top: 8px;
+    }
+    .chip-btn {
+      flex: 1;
+      min-width: 56px;
+      padding: 9px 4px;
+      border-radius: 10px;
+      border: 1px solid #CBD5E1;
+      background: #F8FAFC;
+      color: #334155;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .chip-btn:active { background: #EDE9FE; color: #5B21B6; border-color: #A78BFA; }
+
+    /* Filter Chips Wilayah di Modal Cari SPBU */
+    .filter-scroll {
+      display: flex;
+      gap: 6px;
+      overflow-x: auto;
+      padding-bottom: 8px;
+      margin-bottom: 8px;
+      -webkit-overflow-scrolling: touch;
+      scrollbar-width: none;
+    }
+    .filter-scroll::-webkit-scrollbar { display: none; }
+    .filter-chip {
+      border: 1px solid #CBD5E1;
+      background: #F8FAFC;
+      color: #334155;
+      border-radius: 99px;
+      padding: 7px 12px;
+      font-size: 11px;
+      font-weight: 700;
+      white-space: nowrap;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+    .filter-chip.active {
+      background: var(--purple-dark);
+      color: #FFFFFF;
+      border-color: var(--purple-dark);
+    }
+
+    /* Tombol Utama Ungu */
+    .btn-primary-purple {
+      width: 100%;
+      background: linear-gradient(135deg, var(--purple-dark), var(--purple-main));
+      color: #FFFFFF;
+      border: none;
+      border-radius: 16px;
+      padding: 14px;
+      font-size: 15px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      cursor: pointer;
+      box-shadow: 0 6px 14px rgba(109, 76, 158, 0.30);
+    }
+    .btn-primary-purple:active { transform: scale(0.98); }
+
+    .btn-secondary-row {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
+      margin-top: 10px;
+    }
+    .btn-sec {
+      background: #FFFFFF;
+      border: 1.5px solid #CBD5E1;
+      border-radius: 12px;
+      padding: 10px 8px;
+      font-size: 12px;
+      font-weight: 700;
+      color: #334155;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+    }
+    .btn-sec:active { background: #F1F5F9; }
+
+    /* Tabel Header Hijau (Produk & Template) */
+    .green-table-header {
+      background-color: var(--green-hdr);
+      color: #FFFFFF;
+      border-radius: 14px;
+      padding: 11px 14px;
+      font-size: 12px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 10px;
+    }
+    .list-item-pill {
+      background: #FFFFFF;
+      border: 1px solid #E2E8F0;
+      border-radius: 16px;
+      padding: 10px 12px;
+      margin-bottom: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.03);
+    }
+    .btn-edit-pill {
+      background: var(--purple-dark);
+      color: #FFFFFF;
+      border: none;
+      border-radius: 20px;
+      padding: 8px 13px;
+      font-size: 11px;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .btn-save-tpl-pill {
+      background: #ECFDF5;
+      color: #047857;
+      border: 1px solid #A7F3D0;
+      border-radius: 20px;
+      padding: 7px 11px;
+      font-size: 11px;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .btn-del-circle {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      border: none;
+      background: #FEE2E2;
+      color: #DC2626;
+      font-size: 15px;
+      font-weight: 700;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    /* Kertas Struk Thermal 58mm */
+    .receipt-wrapper {
+      background: #E2E8F0;
+      border-radius: 16px;
+      padding: 18px 10px;
+      display: flex;
+      justify-content: center;
+    }
+    .receipt-paper {
+      position: relative;
+      background: #FFFFFF;
+      color: #111827;
+      width: fit-content;
+      max-width: 100%;
+      margin: 0 auto;
+      padding: 18px 14px;
+      box-sizing: border-box;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.12);
+    }
+    .receipt-paper::before,
+    .receipt-paper::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      right: 0;
+      height: 8px;
+      background-size: 12px 8px;
+      background-repeat: repeat-x;
+    }
+    .receipt-paper::before {
+      top: -8px;
+      background-image: linear-gradient(135deg, transparent 33.33%, #fff 33.33%, #fff 66.66%, transparent 66.66%),
+                        linear-gradient(45deg, transparent 33.33%, #fff 33.33%, #fff 66.66%, transparent 66.66%);
+    }
+    .receipt-paper::after {
+      bottom: -8px;
+      background-image: linear-gradient(315deg, transparent 33.33%, #fff 33.33%, #fff 66.66%, transparent 66.66%),
+                        linear-gradient(225deg, transparent 33.33%, #fff 33.33%, #fff 66.66%, transparent 66.66%);
+    }
+    .receipt-pre {
+      margin: 0 auto;
+      padding: 0;
+      width: 32ch;
+      max-width: 100%;
+      font-family: 'Courier New', Courier, monospace;
+      font-size: clamp(10.5px, 3.1vw, 12.5px);
+      line-height: 1.38;
+      white-space: pre;
+      text-align: left;
+      overflow-x: hidden;
+      color: #000000;
+    }
+    #logo-bbm svg,
+    #logo-bbm img {
+      display: block;
+      margin: 0 auto 8px auto;
+      width: 175px;
+      max-width: 85%;
+      height: auto;
+    }
+    .receipt-paper {
+      position: relative;
+      background: #FFFFFF;
+      color: #111827;
+      width: 100%;
+      max-width: 300px;
+      margin: 0 auto;
+      padding: 16px 14px;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.12);
+    }
+    .receipt-paper::before,
+    .receipt-paper::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      right: 0;
+      height: 8px;
+      background-size: 12px 8px;
+      background-repeat: repeat-x;
+    }
+    .receipt-paper::before {
+      top: -8px;
+      background-image: linear-gradient(135deg, transparent 33.33%, #fff 33.33%, #fff 66.66%, transparent 66.66%),
+                        linear-gradient(45deg, transparent 33.33%, #fff 33.33%, #fff 66.66%, transparent 66.66%);
+    }
+    .receipt-paper::after {
+      bottom: -8px;
+      background-image: linear-gradient(315deg, transparent 33.33%, #fff 33.33%, #fff 66.66%, transparent 66.66%),
+                        linear-gradient(225deg, transparent 33.33%, #fff 33.33%, #fff 66.66%, transparent 66.66%);
+    }
+    .receipt-pre {
+      margin: 0;
+      font-family: 'JetBrains Mono', 'Courier New', monospace;
+      font-size: 11px;
+      line-height: 1.35;
+      white-space: pre;
+      overflow-x: hidden;
+      color: #000000;
+    }
+
+    /* Bottom Navigation Bar Biru Tua #0d3b8e */
+    .bottom-nav {
+      position: fixed;
+      bottom: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 100%;
+      max-width: 460px;
+      height: 68px;
+      background-color: var(--navy-bar);
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      align-items: center;
+      z-index: 40;
+      box-shadow: 0 -4px 16px rgba(13, 59, 142, 0.28);
+      border-top-left-radius: 18px;
+      border-top-right-radius: 18px;
+    }
+    .nav-btn {
+      background: none;
+      border: none;
+      color: rgba(255, 255, 255, 0.88);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      cursor: pointer;
+      height: 100%;
+      padding: 0;
+      font-family: inherit;
+    }
+    .nav-btn span { font-size: 11px; font-weight: 600; }
+    .nav-icon-wrap {
+      width: 30px;
+      height: 30px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 50%;
+      transition: all 0.2s ease;
+    }
+    .nav-btn.active .nav-icon-wrap {
+      width: 54px;
+      height: 54px;
+      background: linear-gradient(135deg, var(--purple-accent), var(--purple-dark));
+      border: 4px solid var(--bg-app);
+      transform: translateY(-22px);
+      box-shadow: 0 6px 14px rgba(109, 76, 158, 0.45);
+      color: #FFFFFF;
+    }
+    .nav-btn.active span { display: none; }
+
+    /* Modal Sheet: SELALU display: none saat tertutup agar tidak menghalangi klik */
+    .modal-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.65);
+      z-index: 60;
+      align-items: flex-end;
+      justify-content: center;
+    }
+    .modal-backdrop.open {
+      display: flex;
+    }
+    .modal-sheet {
+      width: 100%;
+      max-width: 460px;
+      background: #FFFFFF;
+      border-top-left-radius: 22px;
+      border-top-right-radius: 22px;
+      max-height: 92vh;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      animation: slideUp 0.2s ease;
+    }
+    @keyframes slideUp {
+      from { transform: translateY(36px); opacity: 0.7; }
+      to { transform: translateY(0); opacity: 1; }
+    }
+    .modal-hdr {
+      padding: 14px 16px;
+      background: linear-gradient(135deg, var(--purple-dark), var(--purple-main));
+      color: #FFFFFF;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .modal-body {
+      padding: 14px 14px 22px;
+      overflow-y: auto;
+    }
+    .form-field { margin-bottom: 11px; }
+    .form-field label {
+      display: block;
+      font-size: 12px;
+      font-weight: 700;
+      color: #475569;
+      margin-bottom: 4px;
+    }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      top: 16px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: #0F172A;
+      color: #FFFFFF;
+      padding: 10px 18px;
+      border-radius: 99px;
+      font-size: 12px;
+      font-weight: 600;
+      z-index: 90;
+      display: none;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.28);
+      max-width: 90%;
+      text-align: center;
+      pointer-events: none;
+    }
+
+    /* Mode Print Browser 58mm */
+    @media print {
+      @page { size: 58mm auto; margin: 0; }
+      body * { visibility: hidden; }
+      .print-target, .print-target * { visibility: visible; }
+      .print-target {
+        position: fixed;
+        left: 0;
+        top: 0;
+        width: 58mm;
+        max-width: 58mm;
+        margin: 0;
+        padding: 2mm;
+        box-shadow: none !important;
+        background: #FFFFFF !important;
+      }
+      .receipt-paper::before, .receipt-paper::after { display: none !important; }
+    }
+  </style>
+</head>
+<body>
+
+<div class="app-shell">
+
+  <!-- ===================================================================== -->
+  <!-- TAB 1: PRINT (HALAMAN UTAMA)                                          -->
+  <!-- ===================================================================== -->
+  <section id="tab-print" class="tab-page active">
+    <div class="purple-header">
+      <div>
+        <div class="sub-label">Format Struk</div>
+        <div class="main-title" id="hdr-format-title">Format Pertamina New</div>
+      </div>
+      <select id="sel-format" class="header-select" onchange="onFormatChange()">
+        <option value="pertamina_new">Format Pertamina New</option>
+        <option value="pertamina_reg">Format Pertamina Non-Subsidi</option>
+        <option value="pertamini">Format Pertamini / Mini</option>
+        <option value="kustom">Format Custom</option>
+      </select>
+    </div>
+
+    <!-- Pemilih SPBU Cepat -->
+    <div class="card" style="padding: 11px 12px;">
+      <div class="spbu-box">
+        <div style="display: flex; align-items: center; justify-content: space-between; gap: 6px;">
+          <span class="spbu-badge" id="active-spbu-code">3441201</span>
+          <span style="font-size: 10px; font-weight: 700; color: #64748B;" id="active-spbu-wilayah">Pantura Subang</span>
+        </div>
+        <div style="font-size: 13px; font-weight: 800; color: #0F172A;" id="active-spbu-name">SPBU RAYA PUSAKA NEGARA</div>
+        <div style="font-size: 11px; color: #64748B; margin-top: 2px;" id="active-spbu-addr">JL. RAYA PUSAKA NEGARA, SUBANG</div>
+        <div class="spbu-action-row">
+          <button type="button" class="btn-cari-spbu" onclick="openSpbuModal()">🔍 Cari SPBU (114+ Pantura)</button>
+          <button type="button" class="btn-tpl-quick" onclick="switchTab('template')">⭐ Template</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Kartu Form dengan Toggle Switch -->
+    <div class="card">
+      <!-- Tanggal & Waktu -->
+      <div class="toggle-row">
+        <label class="switch">
+          <input type="checkbox" id="tg-waktu" checked onchange="saveToggles(); updatePreview()">
+          <span class="slider"></span>
+        </label>
+        <div style="flex: 1; min-width: 0; cursor: pointer;" onclick="toggleWaktuEdit()">
+          <div id="disp-tgl-id" style="font-size: 13px; font-weight: 700; color: #0F172A;">Kamis, 17 Desember 2026</div>
+          <div id="disp-jam-id" style="font-size: 12px; color: #64748B;">09:05:45</div>
+        </div>
+        <button type="button" class="btn-mini" onclick="setWaktuNow()">Now</button>
+      </div>
+      <div id="box-edit-waktu" style="display: none; padding: 6px 0 8px 56px;">
+        <input type="datetime-local" step="1" id="in-waktu" class="pill-input" oninput="syncWaktuDisplay(); updatePreview()">
+      </div>
+
+      <!-- Pulau / Pompa -->
+      <div class="toggle-row">
+        <label class="switch">
+          <input type="checkbox" id="tg-pompa" checked onchange="saveToggles(); updatePreview()">
+          <span class="slider"></span>
+        </label>
+        <div class="row-label">Pulau/Pompa</div>
+        <div class="row-input-wrap">
+          <input type="text" id="in-pompa" class="pill-input" value="8" placeholder="Misal: 8" oninput="updatePreview()">
+          <button type="button" class="btn-mini" onclick="acakPompa()">🎲</button>
+        </div>
+      </div>
+
+      <!-- Shift -->
+      <div class="toggle-row">
+        <label class="switch">
+          <input type="checkbox" id="tg-shift" checked onchange="saveToggles(); updatePreview()">
+          <span class="slider"></span>
+        </label>
+        <div class="row-label">Shift:</div>
+        <div class="row-input-wrap">
+          <input type="number" id="in-shift" class="pill-input" value="1" min="1" max="3" oninput="updatePreview()">
+        </div>
+      </div>
+
+      <!-- No. Trans -->
+      <div class="toggle-row">
+        <label class="switch">
+          <input type="checkbox" id="tg-notrans" checked onchange="saveToggles(); updatePreview()">
+          <span class="slider"></span>
+        </label>
+        <div class="row-label">No.Trans:</div>
+        <div class="row-input-wrap">
+          <input type="text" id="in-notrans" class="pill-input" value="4386305" oninput="updatePreview()">
+          <button type="button" class="btn-mini" onclick="acakNoTrans()">Acak</button>
+        </div>
+      </div>
+
+      <!-- Operator -->
+      <div class="toggle-row">
+        <label class="switch">
+          <input type="checkbox" id="tg-operator" checked onchange="saveToggles(); updatePreview()">
+          <span class="slider"></span>
+        </label>
+        <div class="row-label">Operator</div>
+        <div class="row-input-wrap">
+          <input type="text" id="in-operator" class="pill-input" value="ANO" oninput="updatePreview()">
+          <button type="button" class="btn-mini" onclick="acakOperator()">Acak</button>
+        </div>
+      </div>
+      <div style="padding: 2px 0 6px 56px; display: flex; align-items: center; gap: 6px;">
+        <input type="checkbox" id="chk-auto-op" checked onchange="saveToggles()">
+        <label for="chk-auto-op" style="font-size: 11px; color: #64748B; cursor: pointer;">Acak operator &amp; no. trans otomatis tiap cetak</label>
+      </div>
+
+      <!-- No. Plat -->
+      <div class="toggle-row">
+        <label class="switch">
+          <input type="checkbox" id="tg-plat" checked onchange="saveToggles(); updatePreview()">
+          <span class="slider"></span>
+        </label>
+        <div class="row-label">No. Plat</div>
+        <div class="row-input-wrap">
+          <input type="text" id="in-plat" class="pill-input" value="B9812SBE" oninput="updatePreview()">
+          <button type="button" class="btn-mini" onclick="acakPlat()">Acak</button>
+        </div>
+      </div>
+
+      <!-- Odo / No. HP -->
+      <div class="toggle-row">
+        <label class="switch">
+          <input type="checkbox" id="tg-odo" onchange="saveToggles(); updatePreview()">
+          <span class="slider"></span>
+        </label>
+        <div class="row-label">Odo/No. HP</div>
+        <div class="row-input-wrap">
+          <input type="text" id="in-odo" class="pill-input" value="" placeholder="Odo/No. HP" oninput="updatePreview()">
+        </div>
+      </div>
+    </div>
+
+    <!-- Box Header/Footer Custom Editable -->
+    <div id="box-kustom-hf" class="card" style="display: none;">
+      <div class="card-title">Edit Header &amp; Footer Kustom</div>
+      <div class="form-field">
+        <label>Header Tambahan</label>
+        <input type="text" id="in-kustom-hdr" class="pill-input" value="STRUK PEMBELIAN BBM" oninput="updatePreview()">
+      </div>
+      <div class="form-field" style="margin-bottom: 0;">
+        <label>Footer Kustom</label>
+        <textarea id="in-kustom-ftr" rows="2" class="pill-input" oninput="updatePreview()">Terima kasih, selamat jalan dan hati-hati di perjalanan.</textarea>
+      </div>
+    </div>
+
+    <!-- Kartu Jenis Produk -->
+    <div class="card">
+      <div class="card-title">Jenis Produk</div>
+      <div style="display: grid; grid-template-columns: 1.3fr 1fr; gap: 8px; align-items: center;">
+        <select id="sel-produk" class="pill-input" style="font-weight: 700;" onchange="onProdukChange()"></select>
+        <div style="display: flex; gap: 6px;">
+          <div style="flex: 1;">
+            <div style="font-size: 10px; color: #64748B; font-weight: 600;">Harga/L</div>
+            <input type="number" id="in-harga" class="pill-input" style="padding: 7px 8px; font-weight: 700;" oninput="hitungDariRupiah()">
+          </div>
+          <div style="flex: 1;">
+            <div style="font-size: 10px; color: #159E48; font-weight: 600;">Subsidi/L</div>
+            <input type="number" id="in-subsidi" class="pill-input" style="padding: 7px 8px; font-weight: 700; color: #159E48;" oninput="updatePreview()">
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Kartu Rupiah & Liter -->
+    <div class="card">
+      <div class="big-input-group">
+        <label>Rupiah (Rp)</label>
+        <input type="number" id="in-rupiah" class="big-input" value="300000" placeholder="Rupiah" oninput="hitungDariRupiah()">
+        <div class="chip-row">
+          <button type="button" class="chip-btn" onclick="setNominal(50000)">50rb</button>
+          <button type="button" class="chip-btn" onclick="setNominal(100000)">100rb</button>
+          <button type="button" class="chip-btn" onclick="setNominal(200000)">200rb</button>
+          <button type="button" class="chip-btn" onclick="setNominal(300000)">300rb</button>
+          <button type="button" class="chip-btn" onclick="setNominal(500000)">500rb</button>
+        </div>
+      </div>
+
+      <div class="big-input-group">
+        <label>Liter</label>
+        <input type="number" step="0.01" id="in-liter" class="big-input" value="44.11" placeholder="Liter" oninput="hitungDariLiter()">
+      </div>
+
+      <div style="display: flex; align-items: center; justify-content: space-between; gap: 8px;">
+        <span style="font-size: 12px; font-weight: 700; color: #475569;">Metode Bayar</span>
+        <select id="sel-metode" class="pill-input" style="width: 170px; padding: 8px 10px; font-weight: 700;" onchange="updatePreview()">
+          <option value="CASH">CASH</option>
+          <option value="QRIS">QRIS</option>
+          <option value="DEBIT">DEBIT</option>
+          <option value="MYPERTAMINA">MYPERTAMINA</option>
+        </select>
+      </div>
+    </div>
+
+    <!-- Tombol Utama Cetak (Membuka Modal Preview & Pilihan Cetak) -->
+    <button type="button" class="btn-primary-purple" onclick="openPreviewModal()">
+      <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 9V2h12v7M6 18H4a2 2 0 01-2-2v-5a2 2 0 012-2h16a2 2 0 012 2v5a2 2 0 01-2 2h-2M6 14h12v8H6v-8z"/></svg>
+      Cetak Struk 58mm
+    </button>
+  </section>
+
+  <!-- ===================================================================== -->
+  <!-- TAB 2: PRODUK (DAFTAR PRODUK)                                         -->
+  <!-- ===================================================================== -->
+  <section id="tab-produk" class="tab-page">
+    <div class="purple-header">
+      <div class="main-title">Daftar Produk</div>
+      <button type="button" class="btn-circle-plus" onclick="openProdukModal()">+</button>
+    </div>
+
+    <div class="card">
+      <div class="green-table-header">
+        <span>Nama</span>
+        <span>Harga + Subsidi &nbsp;&nbsp; Hapus</span>
+      </div>
+      <div id="list-produk"></div>
+    </div>
+  </section>
+
+  <!-- ===================================================================== -->
+  <!-- TAB 3: TEMPLATE (DAFTAR TEMPLATE SPBU FAVORIT)                        -->
+  <!-- ===================================================================== -->
+  <section id="tab-template" class="tab-page">
+    <div class="purple-header">
+      <div class="main-title">Daftar Template</div>
+      <button type="button" class="btn-circle-plus" onclick="openTemplateModal()">+</button>
+    </div>
+
+    <div class="card">
+      <div style="margin-bottom: 10px;">
+        <input type="text" id="search-tpl-tab" class="pill-input" placeholder="🔍 Cari template tersimpan..." oninput="renderTemplateTab()">
+      </div>
+      <div class="green-table-header">
+        <span>NAMA</span>
+        <span>EDIT &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; HAPUS</span>
+      </div>
+      <div id="list-template"></div>
+    </div>
+  </section>
+
+  <!-- ===================================================================== -->
+  <!-- TAB 4: CONNECT (KONEKSI PRINTER THERMAL 58MM & LOGO)                  -->
+  <!-- ===================================================================== -->
+  <section id="tab-connect" class="tab-page">
+    <div class="purple-header">
+      <div>
+        <div class="sub-label">Pengaturan Printer 58mm</div>
+        <div class="main-title">Koneksi &amp; Logo Printer</div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-title">Metode Cetak</div>
+      <div class="form-field">
+        <label>Mode Output Printer</label>
+        <select id="set-mode-cetak" class="pill-input" onchange="saveSettings()">
+          <option value="native_bt">Direct Bluetooth APK (Bluetooth Classic SPP)</option>
+          <option value="rawbt">RawBT Android (Rekomendasi Browser)</option>
+          <option value="ble">Web Bluetooth (BLE Langsung)</option>
+          <option value="browser">Browser Print (window.print 58mm)</option>
+        </select>
+      </div>
+
+      <div style="margin-top: 8px; padding: 10px; background: #EEF2FF; border-radius: 12px; border: 1px solid #C7D2FE; margin-bottom: 10px;">
+        <div style="display: flex; align-items: center; justify-content: space-between; gap: 8px;">
+          <div style="min-width: 0;">
+            <div style="font-size: 12px; font-weight: 700; color: #312E81;">Direct Bluetooth APK (SPP)</div>
+            <div id="native-bt-status" style="font-size: 11px; color: #4338CA; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">Belum memilih printer</div>
+          </div>
+          <button type="button" class="btn-edit-pill" onclick="pilihPrinterNative()">Pilih Printer</button>
+        </div>
+      </div>
+
+      <div style="margin-top: 8px; padding: 10px; background: #F8FAFC; border-radius: 12px; border: 1px solid #E2E8F0; margin-bottom: 12px;">
+        <div style="display: flex; align-items: center; justify-content: space-between; gap: 8px;">
+          <div>
+            <div style="font-size: 12px; font-weight: 700;">Status Web Bluetooth (BLE)</div>
+            <div id="ble-status" style="font-size: 11px; color: #64748B;">Belum terhubung</div>
+          </div>
+          <button type="button" class="btn-edit-pill" onclick="connectBLE()">Hubungkan BLE</button>
+        </div>
+      </div>
+
+      <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 10px;">
+        <div class="form-field" style="margin-bottom: 0;">
+          <label>Lebar Kertas (Char)</label>
+          <input type="number" id="set-width" class="pill-input" value="32" min="28" max="42" onchange="saveSettings(); updatePreview()">
+        </div>
+        <div class="form-field" style="margin-bottom: 0;">
+          <label>Spasi Bawah (Feed)</label>
+          <input type="number" id="set-feed" class="pill-input" value="3" min="0" max="6" onchange="saveSettings()">
+        </div>
+      </div>
+
+      <div style="display: flex; align-items: center; gap: 8px; margin-bottom: 10px;">
+        <input type="checkbox" id="set-bold-hdr" checked onchange="saveSettings()">
+        <label for="set-bold-hdr" style="font-size: 12px; font-weight: 600;">Cetak Judul Utama Tebal (ESC/POS Bold)</label>
+      </div>
+      <div style="display: flex; align-items: center; gap: 8px; margin-bottom: 12px;">
+        <input type="checkbox" id="set-print-logo" checked onchange="saveSettings(); updatePreview()">
+        <label for="set-print-logo" style="font-size: 12px; font-weight: 600;">Cetak Logo Gambar (ESC/POS Bitmap 58mm)</label>
+      </div>
+
+      <!-- Pengaturan Logo Custom -->
+      <div style="padding: 10px; background: #F8FAFC; border-radius: 12px; border: 1px solid #E2E8F0; margin-bottom: 12px;">
+        <div style="font-size: 12px; font-weight: 700; color: #1E293B; margin-bottom: 6px;">Logo Struk (Default: PERTAMINA Hitam-Putih)</div>
+        <div id="settings-logo-preview" style="background: #FFFFFF; border: 1px dashed #CBD5E1; border-radius: 10px; padding: 8px; display: flex; align-items: center; justify-content: center; margin-bottom: 8px; min-height: 46px;"></div>
+        <div style="display: grid; grid-template-columns: 1.2fr 1fr; gap: 8px;">
+          <label class="btn-sec" style="cursor: pointer; margin: 0;">
+            📁 Upload Logo
+            <input type="file" id="in-custom-logo" accept="image/*" style="display: none;" onchange="handleCustomLogoUpload(event)">
+          </label>
+          <button type="button" class="btn-sec" onclick="resetCustomLogo()">↺ Reset Default</button>
+        </div>
+      </div>
+
+      <button type="button" class="btn-primary-purple" onclick="testPrint58()">🖨️ Test Print 58mm</button>
+    </div>
+
+    <div class="card">
+      <div class="card-title">Panduan Cara Pakai RawBT (Android)</div>
+      <ol style="margin: 0; padding-left: 18px; font-size: 12px; color: #475569; line-height: 1.65;">
+        <li>Install aplikasi <b>RawBT Print Service</b> gratis dari Google Play Store.</li>
+        <li>Nyalakan printer thermal Bluetooth 58mm, lalu lakukan <b>pairing</b> di Pengaturan Bluetooth HP Anda (PIN biasanya <b>0000</b> atau <b>1234</b>).</li>
+        <li>Buka aplikasi <b>RawBT</b> &rarr; masuk menu <b>Pengaturan</b> (ikon gerigi) &rarr; pilih <b>Connection Method: Bluetooth</b> &rarr; pilih nama printer Anda &rarr; atur <b>Paper Width: 58mm (384 dots / 32 chars)</b> &rarr; klik <b>Test Print</b>.</li>
+        <li>Simpan file HTML ini di HP dan buka menggunakan browser <b>Google Chrome</b> (bukan dari dalam preview aplikasi chat agar link RawBT tidak diblokir).</li>
+        <li>Di aplikasi ini, klik <b>Cetak Struk 58mm</b> &rarr; klik <b>Cetak via RawBT (Android)</b> &rarr; struk otomatis tercetak.</li>
+      </ol>
+      <button type="button" class="btn-sec" style="width: 100%; margin-top: 12px; color: #DC2626; border-color: #FECACA;" onclick="resetAllData()">⚠️ Reset Produk &amp; Template ke Default</button>
+    </div>
+  </section>
+
+  <!-- ===================================================================== -->
+  <!-- TAB 5: PRINT TOL (CETAK STRUK TOL 58MM)                               -->
+  <!-- ===================================================================== -->
+  <section id="tab-tol" class="tab-page">
+    <div class="purple-header">
+      <div>
+        <div class="sub-label">Thermal 58mm</div>
+        <div class="main-title">Print Struk Tol</div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="form-field">
+        <label>Operator / Ruas Tol</label>
+        <select id="tol-operator" class="pill-input" onchange="updateTolPreview()">
+          <option value="PT JASA MARGA (PERSERO) TBK">PT JASA MARGA (PERSERO) TBK</option>
+          <option value="ASTRA INFRA TOLL ROAD CIPALI">ASTRA INFRA TOLL ROAD CIPALI</option>
+          <option value="PT HUTAMA KARYA (PERSERO)">PT HUTAMA KARYA (PERSERO)</option>
+        </select>
+      </div>
+      <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 8px;">
+        <div class="form-field">
+          <label>Gerbang Masuk</label>
+          <select id="tol-masuk" class="pill-input" onchange="updateTolPreview()">
+            <option>BEKASI BARAT</option><option>BEKASI TIMUR</option><option>TAMBUN / GRAND WISATA</option>
+            <option>CIKARANG UTAMA</option><option>KARAWANG BARAT</option><option>KARAWANG TIMUR</option>
+            <option>KALIHURIP</option><option>CIKAMPEK UTAMA</option><option>CIKOPO</option>
+            <option>SUBANG</option><option>CIKEDUNG</option><option>KERTAJATI</option><option>PALIMANAN</option>
+          </select>
+        </div>
+        <div class="form-field">
+          <label>Gerbang Keluar</label>
+          <select id="tol-keluar" class="pill-input" onchange="updateTolPreview()">
+            <option>SUBANG</option><option>CIKAMPEK UTAMA</option><option>PALIMANAN</option>
+            <option>BEKASI BARAT</option><option>BEKASI TIMUR</option><option>TAMBUN / GRAND WISATA</option>
+            <option>CIKARANG UTAMA</option><option>KARAWANG BARAT</option><option>KARAWANG TIMUR</option>
+            <option>KALIHURIP</option><option>CIKOPO</option><option>CIKEDUNG</option><option>KERTAJATI</option>
+          </select>
+        </div>
+      </div>
+
+      <div style="display: grid; grid-template-columns: 1.4fr 1fr; gap: 8px;">
+        <div class="form-field">
+          <label>Tanggal &amp; Jam</label>
+          <input type="datetime-local" step="1" id="tol-waktu" class="pill-input" oninput="updateTolPreview()">
+        </div>
+        <div class="form-field">
+          <label>Golongan</label>
+          <select id="tol-gol" class="pill-input" onchange="updateTolPreview()">
+            <option value="GOL I">GOL I</option>
+            <option value="GOL II">GOL II</option>
+            <option value="GOL III">GOL III</option>
+            <option value="GOL IV">GOL IV</option>
+            <option value="GOL V">GOL V</option>
+          </select>
+        </div>
+      </div>
+
+      <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 8px;">
+        <div class="form-field">
+          <label>Tarif (Rp)</label>
+          <input type="number" id="tol-tarif" class="pill-input" value="72500" oninput="updateTolPreview()">
+        </div>
+        <div class="form-field">
+          <label>Sisa Saldo (Rp)</label>
+          <input type="number" id="tol-saldo" class="pill-input" value="245500" oninput="updateTolPreview()">
+        </div>
+      </div>
+
+      <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 8px;">
+        <div class="form-field">
+          <label>No. Resi / Shift / Gardu</label>
+          <input type="text" id="tol-resi" class="pill-input" value="048219 / S1 / G04" oninput="updateTolPreview()">
+        </div>
+        <div class="form-field">
+          <label>No. Kartu E-Toll</label>
+          <input type="text" id="tol-kartu" class="pill-input" value="603298******4102" oninput="updateTolPreview()">
+        </div>
+      </div>
+    </div>
+
+    <button type="button" class="btn-primary-purple" onclick="cetakStrukTol()">🖨️ Cetak Struk Tol</button>
+    <div class="btn-secondary-row" style="grid-template-columns: repeat(3, 1fr);">
+      <button type="button" class="btn-sec" onclick="printBrowser('tol')">🖨️ Browser</button>
+      <button type="button" class="btn-sec" onclick="exportPNG('tol')">🖼️ PNG</button>
+      <button type="button" class="btn-sec" onclick="copyStrukTeks('tol')">📋 Copy</button>
+    </div>
+
+    <div class="receipt-wrapper" style="margin-top: 12px;">
+      <div id="paper-tol" class="receipt-paper">
+        <pre id="pre-tol" class="receipt-pre"></pre>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================================================================== -->
+  <!-- BOTTOM NAVIGATION BAR (5 MENU)                                        -->
+  <!-- ===================================================================== -->
+  <nav class="bottom-nav">
+    <button type="button" class="nav-btn" id="nav-connect" onclick="switchTab('connect')">
+      <div class="nav-icon-wrap">
+        <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.1" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6.5 6.5l11 11L12 23V1l5.5 5.5-11 11"/></svg>
+      </div>
+      <span>Connect</span>
+    </button>
+
+    <button type="button" class="nav-btn active" id="nav-print" onclick="switchTab('print')">
+      <div class="nav-icon-wrap">
+        <svg width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.1" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 9V2h12v7M6 18H4a2 2 0 01-2-2v-5a2 2 0 012-2h16a2 2 0 012 2v5a2 2 0 01-2 2h-2M6 14h12v8H6v-8z"/></svg>
+      </div>
+      <span>Print</span>
+    </button>
+
+    <button type="button" class="nav-btn" id="nav-produk" onclick="switchTab('produk')">
+      <div class="nav-icon-wrap">
+        <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.1" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 6V4m0 2a2 2 0 100 4m0-4a2 2 0 110 4m-6 8a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4m6 6v10m6-2a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4"/></svg>
+      </div>
+      <span>Produk</span>
+    </button>
+
+    <button type="button" class="nav-btn" id="nav-template" onclick="switchTab('template')">
+      <div class="nav-icon-wrap">
+        <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.1" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
+      </div>
+      <span>Template</span>
+    </button>
+
+    <button type="button" class="nav-btn" id="nav-tol" onclick="switchTab('tol')">
+      <div class="nav-icon-wrap">
+        <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.1" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z"/></svg>
+      </div>
+      <span>Print Tol</span>
+    </button>
+  </nav>
+</div>
+
+<!-- ======================================================================= -->
+<!-- MODAL PREVIEW & CETAK STRUK 58MM                                        -->
+<!-- ======================================================================= -->
+<div id="modal-preview" class="modal-backdrop" onclick="if(event.target===this) closeModal('modal-preview')">
+  <div class="modal-sheet">
+    <div class="modal-hdr">
+      <div>
+        <div style="font-weight: 700; font-size: 15px;">Preview Struk Thermal 58mm</div>
+        <div style="font-size: 11px; opacity: 0.88;">Siap cetak ke RawBT / Bluetooth / PNG</div>
+      </div>
+      <button type="button" onclick="closeModal('modal-preview')" style="background:none;border:none;color:#fff;font-size:19px;cursor:pointer;">✕</button>
+    </div>
+    <div id="modal-preview-body" class="modal-body">
+      <div class="receipt-wrapper" style="margin-bottom: 12px;">
+        <div id="paper-bbm" class="receipt-paper">
+          <div id="logo-bbm" style="display: block; text-align: center; margin: 0 auto 8px auto;"></div>
+          <pre id="pre-bbm" class="receipt-pre"></pre>
+        </div>
+      </div>
+
+      <button type="button" class="btn-primary-purple" onclick="cetakStrukBBM()">
+        🖨️ Cetak Struk Sekarang
+      </button>
+
+      <div class="btn-secondary-row">
+        <button type="button" class="btn-sec" onclick="cetakStrukBBM('native_bt')">📶 Direct BT APK</button>
+        <button type="button" class="btn-sec" onclick="cetakStrukBBM('rawbt')">📲 RawBT</button>
+        <button type="button" class="btn-sec" onclick="exportPNG('bbm')">🖼️ Simpan PNG</button>
+        <button type="button" class="btn-sec" onclick="copyStrukTeks('bbm')">📋 Salin Teks</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ======================================================================= -->
+<!-- MODAL PENCARIAN 114+ SPBU PANTURA & JABAR                               -->
+<!-- ======================================================================= -->
+<div id="modal-spbu" class="modal-backdrop" onclick="if(event.target===this) closeModal('modal-spbu')">
+  <div class="modal-sheet">
+    <div class="modal-hdr">
+      <div>
+        <div style="font-weight: 700; font-size: 15px;">Cari SPBU Pantura &amp; Jabar</div>
+        <div style="font-size: 11px; opacity: 0.88;" id="spbu-count-label">Menampilkan 114 SPBU</div>
+      </div>
+      <button type="button" onclick="closeModal('modal-spbu')" style="background:none;border:none;color:#fff;font-size:19px;cursor:pointer;">✕</button>
+    </div>
+    <div class="modal-body">
+      <input type="text" id="search-spbu-modal" class="pill-input" placeholder="Ketik kode, nama, jalan, kota (misal: patimban / tambun)..." oninput="renderSpbuModal()" style="margin-bottom: 10px;">
+      <div class="filter-scroll" id="spbu-filter-chips"></div>
+      <div id="list-spbu-modal"></div>
+    </div>
+  </div>
+</div>
+
+<!-- ======================================================================= -->
+<!-- MODAL TAMBAH / EDIT PRODUK                                              -->
+<!-- ======================================================================= -->
+<div id="modal-produk" class="modal-backdrop" onclick="if(event.target===this) closeModal('modal-produk')">
+  <div class="modal-sheet">
+    <div class="modal-hdr">
+      <div style="font-weight: 700; font-size: 15px;" id="modal-produk-title">Tambah Produk</div>
+      <button type="button" onclick="closeModal('modal-produk')" style="background:none;border:none;color:#fff;font-size:18px;cursor:pointer;">✕</button>
+    </div>
+    <div class="modal-body">
+      <input type="hidden" id="edit-produk-idx">
+      <div class="form-field">
+        <label>Nama Produk BBM</label>
+        <input type="text" id="mp-nama" class="pill-input" placeholder="Misal: BIO SOLAR">
+      </div>
+      <div class="form-field">
+        <label>Harga Jual per Liter (Rp)</label>
+        <input type="number" id="mp-harga" class="pill-input" placeholder="Misal: 6800">
+      </div>
+      <div class="form-field">
+        <label>Subsidi Pemerintah per Liter (Rp)</label>
+        <input type="number" id="mp-subsidi" class="pill-input" value="0" placeholder="0 jika non-subsidi">
+      </div>
+      <button type="button" class="btn-primary-purple" onclick="saveProdukModal()">Simpan Produk</button>
+    </div>
+  </div>
+</div>
+
+<!-- ======================================================================= -->
+<!-- MODAL TAMBAH / EDIT TEMPLATE SPBU                                       -->
+<!-- ======================================================================= -->
+<div id="modal-template" class="modal-backdrop" onclick="if(event.target===this) closeModal('modal-template')">
+  <div class="modal-sheet">
+    <div class="modal-hdr">
+      <div style="font-weight: 700; font-size: 15px;" id="modal-tpl-title">Tambah Template SPBU</div>
+      <button type="button" onclick="closeModal('modal-template')" style="background:none;border:none;color:#fff;font-size:18px;cursor:pointer;">✕</button>
+    </div>
+    <div class="modal-body">
+      <input type="hidden" id="edit-tpl-idx">
+      <div class="form-field">
+        <label>Nama Label Template</label>
+        <input type="text" id="mt-label" class="pill-input" placeholder="Misal: patimban kebondanas subang">
+      </div>
+      <div class="form-field">
+        <label>Kode SPBU</label>
+        <input type="text" id="mt-kode" class="pill-input" placeholder="Misal: 3441201">
+      </div>
+      <div class="form-field">
+        <label>Nama SPBU</label>
+        <input type="text" id="mt-nama" class="pill-input" placeholder="Misal: SPBU RAYA PUSAKA NEGARA">
+      </div>
+      <div class="form-field">
+        <label>Alamat SPBU</label>
+        <input type="text" id="mt-alamat" class="pill-input" placeholder="Misal: JL. RAYA PUSAKA NEGARA, SUBANG">
+      </div>
+      <div class="form-field">
+        <label>Footer Kustom (Opsional)</label>
+        <textarea id="mt-footer" rows="2" class="pill-input" placeholder="Kosongkan untuk footer default"></textarea>
+      </div>
+      <button type="button" class="btn-primary-purple" onclick="saveTemplateModal()">Simpan Template</button>
+    </div>
+  </div>
+</div>
+
+<div id="toast" class="toast"></div>
+<canvas id="export-canvas" style="display: none;"></canvas>
+
+<script>
+  // =========================================================================
+  // 1. DATABASE 114 SPBU NYATA PANTURA BEKASI - KARAWANG - SUBANG - CIREBON,
+  //    TOL JAPEK/CIPALI & JABODETABEK/JABAR
+  // =========================================================================
+  const SPBU_CATEGORIES = [
+    "Semua",
+    "Pantura Bekasi",
+    "Pantura Karawang",
+    "Pantura Subang",
+    "Pantura Indramayu-Cirebon",
+    "Tol Japek & Cipali",
+    "Jabodetabek & Jabar"
+  ];
+
+  const SPBU_DATABASE = [
+    // --- PANTURA SUBANG & AKSES PATIMBAN (24 SPBU) ---
+    { kode: "3441201", nama: "SPBU RAYA PUSAKA NEGARA", alamat: "JL. RAYA PUSAKA NEGARA, SUBANG", wilayah: "Pusakanagara, Subang", kategori: "Pantura Subang" },
+    { kode: "3441205", nama: "SPBU PANTURA PATOKBEUSI CIBERES", alamat: "JL. RAYA PANTURA PATOKBEUSI (CIBERES), SUBANG", wilayah: "Patokbeusi, Subang", kategori: "Pantura Subang" },
+    { kode: "3441207", nama: "SPBU PANTURA RANCABANGO", alamat: "JL. RAYA PANTURA RANCABANGO PATOKBEUSI, SUBANG", wilayah: "Patokbeusi, Subang", kategori: "Pantura Subang" },
+    { kode: "3441209", nama: "SPBU PANTURA GEMPOLSARI", alamat: "JL. RAYA PANTURA GEMPOLSARI PATOKBEUSI, SUBANG", wilayah: "Patokbeusi, Subang", kategori: "Pantura Subang" },
+    { kode: "3441211", nama: "SPBU PANTURA SUKAMANDI CIASEM", alamat: "JL. RAYA PANTURA SUKAMANDI CIASEM, SUBANG", wilayah: "Ciasem, Subang", kategori: "Pantura Subang" },
+    { kode: "3441213", nama: "SPBU PANTURA CIASEM TENGAH", alamat: "JL. RAYA PANTURA CIASEM TENGAH (PASAR CIASEM), SUBANG", wilayah: "Ciasem, Subang", kategori: "Pantura Subang" },
+    { kode: "3441215", nama: "SPBU PANTURA CIASEM GIRANG", alamat: "JL. RAYA PANTURA CIASEM GIRANG, SUBANG", wilayah: "Ciasem, Subang", kategori: "Pantura Subang" },
+    { kode: "3441217", nama: "SPBU PANTURA SUKASARI", alamat: "JL. RAYA PANTURA SUKASARI MANDALAWANGI, SUBANG", wilayah: "Sukasari, Subang", kategori: "Pantura Subang" },
+    { kode: "3441219", nama: "SPBU PANTURA PAMANUKAN", alamat: "JL. RAYA PANTURA PAMANUKAN (FLYOVER), SUBANG", wilayah: "Pamanukan, Subang", kategori: "Pantura Subang" },
+    { kode: "3441221", nama: "SPBU EYANG TIRTAPRAJA PAMANUKAN", alamat: "JL. RAYA EYANG TIRTAPRAJA PAMANUKAN, SUBANG", wilayah: "Pamanukan, Subang", kategori: "Pantura Subang" },
+    { kode: "3441223", nama: "SPBU RANCASARI PAMANUKAN", alamat: "JL. RAYA RANCASARI PAMANUKAN, SUBANG", wilayah: "Pamanukan, Subang", kategori: "Pantura Subang" },
+    { kode: "3441225", nama: "SPBU MULYASARI PAMANUKAN", alamat: "JL. RAYA MULYASARI PAMANUKAN, SUBANG", wilayah: "Pamanukan, Subang", kategori: "Pantura Subang" },
+    { kode: "3441227", nama: "SPBU PANTURA PUSAKAJAYA CIGUGUR", alamat: "JL. RAYA PANTURA PUSAKAJAYA (CIGUGUR), SUBANG", wilayah: "Pusakajaya, Subang", kategori: "Pantura Subang" },
+    { kode: "3441229", nama: "SPBU PANTURA MUNDUSARI", alamat: "JL. RAYA PANTURA MUNDUSARI PUSAKANAGARA, SUBANG", wilayah: "Pusakanagara, Subang", kategori: "Pantura Subang" },
+    { kode: "3441231", nama: "SPBU AKSES PATIMBAN KEBONDANAS", alamat: "JL. RAYA AKSES PELABUHAN PATIMBAN, KEBONDANAS, SUBANG", wilayah: "Patimban, Subang", kategori: "Pantura Subang" },
+    { kode: "3441233", nama: "SPBU KEBONDANAS PATIMBAN", alamat: "JL. RAYA KEBONDANAS - PATIMBAN, SUBANG", wilayah: "Patimban, Subang", kategori: "Pantura Subang" },
+    { kode: "3441235", nama: "SPBU KARANGANYAR PUSAKAJAYA", alamat: "JL. RAYA KARANGANYAR PUSAKAJAYA, SUBANG", wilayah: "Pusakajaya, Subang", kategori: "Pantura Subang" },
+    { kode: "3441202", nama: "SPBU OTISTA SUBANG KOTA", alamat: "JL. OTTO ISKANDARDINATA, SUBANG KOTA", wilayah: "Subang Kota", kategori: "Pantura Subang" },
+    { kode: "3441204", nama: "SPBU AHMAD YANI SUBANG", alamat: "JL. AHMAD YANI, SUBANG", wilayah: "Subang Kota", kategori: "Pantura Subang" },
+    { kode: "3441237", nama: "SPBU RAYA PAGADEN SUBANG", alamat: "JL. RAYA PAGADEN, KAB. SUBANG", wilayah: "Pagaden, Subang", kategori: "Pantura Subang" },
+    { kode: "3441239", nama: "SPBU RAYA COMPRENG SUBANG", alamat: "JL. RAYA COMPRENG, KAB. SUBANG", wilayah: "Compreng, Subang", kategori: "Pantura Subang" },
+    { kode: "3441241", nama: "SPBU RAYA KALIJATI SUBANG", alamat: "JL. RAYA KALIJATI, KAB. SUBANG", wilayah: "Kalijati, Subang", kategori: "Pantura Subang" },
+    { kode: "3441243", nama: "SPBU RAYA CIPEUNDEUY SUBANG", alamat: "JL. RAYA CIPEUNDEUY, KAB. SUBANG", wilayah: "Cipeundeuy, Subang", kategori: "Pantura Subang" },
+    { kode: "3441245", nama: "SPBU RAYA CIBOGO SUBANG", alamat: "JL. RAYA CIBOGO, KAB. SUBANG", wilayah: "Cibogo, Subang", kategori: "Pantura Subang" },
+
+    // --- PANTURA BEKASI (23 SPBU) ---
+    { kode: "3417101", nama: "SPBU SULTAN AGUNG MEDAN SATRIA", alamat: "JL. SULTAN AGUNG MEDAN SATRIA, KOTA BEKASI", wilayah: "Medan Satria, Bekasi", kategori: "Pantura Bekasi" },
+    { kode: "3417104", nama: "SPBU SULTAN AGUNG KRANJI", alamat: "JL. SULTAN AGUNG KRANJI, BEKASI BARAT", wilayah: "Kranji, Bekasi", kategori: "Pantura Bekasi" },
+    { kode: "3417108", nama: "SPBU AHMAD YANI BEKASI BARAT", alamat: "JL. JEND. AHMAD YANI, BEKASI BARAT", wilayah: "Bekasi Barat", kategori: "Pantura Bekasi" },
+    { kode: "3417112", nama: "SPBU IR H JUANDA BEKASI TIMUR", alamat: "JL. IR. H. JUANDA, BEKASI TIMUR", wilayah: "Bekasi Timur", kategori: "Pantura Bekasi" },
+    { kode: "3417118", nama: "SPBU RAYA NAROGONG BEKASI", alamat: "JL. RAYA NAROGONG, KOTA BEKASI", wilayah: "Narogong, Bekasi", kategori: "Pantura Bekasi" },
+    { kode: "3417125", nama: "SPBU UJUNG HARAPAN PONDOK UNGU", alamat: "JL. RAYA UJUNG HARAPAN / PONDOK UNGU, BEKASI", wilayah: "Pondok Ungu, Bekasi", kategori: "Pantura Bekasi" },
+    { kode: "3417129", nama: "SPBU KALIABANG TENGAH BEKASI", alamat: "JL. RAYA KALIABANG TENGAH, BEKASI UTARA", wilayah: "Bekasi Utara", kategori: "Pantura Bekasi" },
+    { kode: "3417132", nama: "SPBU CHAIRIL ANWAR MARGAHAYU", alamat: "JL. CHAIRIL ANWAR MARGAHAYU, BEKASI TIMUR", wilayah: "Bekasi Timur", kategori: "Pantura Bekasi" },
+    { kode: "3417501", nama: "SPBU SULTAN HASANUDIN TAMBUN", alamat: "JL. SULTAN HASANUDIN TAMBUN SELATAN, BEKASI", wilayah: "Tambun, Bekasi", kategori: "Pantura Bekasi" },
+    { kode: "3417503", nama: "SPBU DIPONEGORO TAMBUN INDOPORLEN", alamat: "JL. RAYA DIPONEGORO TAMBUN (INDOPORLEN), BEKASI", wilayah: "Tambun, Bekasi", kategori: "Pantura Bekasi" },
+    { kode: "3417505", nama: "SPBU DIPONEGORO JATIMULYA", alamat: "JL. RAYA DIPONEGORO JATIMULYA TAMBUN, BEKASI", wilayah: "Tambun, Bekasi", kategori: "Pantura Bekasi" },
+    { kode: "3417508", nama: "SPBU TEUKU UMAR CIBITUNG", alamat: "JL. RAYA TEUKU UMAR CIBITUNG, KAB. BEKASI", wilayah: "Cibitung, Bekasi", kategori: "Pantura Bekasi" },
+    { kode: "3417511", nama: "SPBU BOSIH WANASARI CIBITUNG", alamat: "JL. RAYA BOSIH / WANASARI CIBITUNG, BEKASI", wilayah: "Cibitung, Bekasi", kategori: "Pantura Bekasi" },
+    { kode: "3417514", nama: "SPBU IMAM BONJOL CIBITUNG MM2100", alamat: "JL. RAYA IMAM BONJOL CIBITUNG (MM2100), BEKASI", wilayah: "Cibitung, Bekasi", kategori: "Pantura Bekasi" },
+    { kode: "3417516", nama: "SPBU IMAM BONJOL CIKARANG BARAT", alamat: "JL. RAYA IMAM BONJOL CIKARANG BARAT, BEKASI", wilayah: "Cikarang Barat, Bekasi", kategori: "Pantura Bekasi" },
+    { kode: "3417519", nama: "SPBU RE MARTADINATA CIKARANG SGC", alamat: "JL. RE MARTADINATA CIKARANG UTARA (SGC), BEKASI", wilayah: "Cikarang Utara, Bekasi", kategori: "Pantura Bekasi" },
+    { kode: "3417522", nama: "SPBU GATOT SUBROTO CIKARANG KOTA", alamat: "JL. RAYA GATOT SUBROTO CIKARANG KOTA, BEKASI", wilayah: "Cikarang, Bekasi", kategori: "Pantura Bekasi" },
+    { kode: "3417525", nama: "SPBU URIP SUMOHARJO WALUYA", alamat: "JL. RAYA URIP SUMOHARJO WALUYA CIKARANG, BEKASI", wilayah: "Cikarang Utara, Bekasi", kategori: "Pantura Bekasi" },
+    { kode: "3417528", nama: "SPBU LEMAHABANG SIMPANGAN", alamat: "JL. RAYA LEMAHABANG SIMPANGAN, CIKARANG", wilayah: "Cikarang, Bekasi", kategori: "Pantura Bekasi" },
+    { kode: "3417531", nama: "SPBU RENGASBANDUNG CIKARANG TIMUR", alamat: "JL. RAYA RENGASBANDUNG CIKARANG TIMUR, BEKASI", wilayah: "Cikarang Timur, Bekasi", kategori: "Pantura Bekasi" },
+    { kode: "3417534", nama: "SPBU KEDUNGWARINGIN PANTURA", alamat: "JL. RAYA KEDUNGWARINGIN (PERBATASAN), BEKASI", wilayah: "Kedungwaringin, Bekasi", kategori: "Pantura Bekasi" },
+    { kode: "3417538", nama: "SPBU BABELAN PANTAI HURIP", alamat: "JL. RAYA BABELAN / PANTAI HURIP, KAB. BEKASI", wilayah: "Babelan, Bekasi", kategori: "Pantura Bekasi" },
+    { kode: "3417541", nama: "SPBU RAYA TARUMAJAYA BEKASI", alamat: "JL. RAYA TARUMAJAYA, KAB. BEKASI", wilayah: "Tarumajaya, Bekasi", kategori: "Pantura Bekasi" },
+
+    // --- PANTURA KARAWANG (22 SPBU) ---
+    { kode: "3441301", nama: "SPBU TANJUNGPURA KARAWANG BARAT", alamat: "JL. RAYA TANJUNGPURA, KARAWANG BARAT", wilayah: "Karawang Barat", kategori: "Pantura Karawang" },
+    { kode: "3441303", nama: "SPBU INTERCHANGE KARAWANG BARAT", alamat: "JL. INTERCHANGE KARAWANG BARAT, KARAWANG", wilayah: "Karawang Barat", kategori: "Pantura Karawang" },
+    { kode: "3441305", nama: "SPBU TUPAREV KARAWANG", alamat: "JL. RAYA TUPAREV, KARAWANG", wilayah: "Karawang Kota", kategori: "Pantura Karawang" },
+    { kode: "3441307", nama: "SPBU BYPASS AHMAD YANI KARAWANG", alamat: "JL. AHMAD YANI BY PASS, KARAWANG", wilayah: "Karawang Kota", kategori: "Pantura Karawang" },
+    { kode: "3441309", nama: "SPBU ARTERI GALUH MAS TELUKJAMBE", alamat: "JL. ARTERI GALUH MAS / TELUKJAMBE, KARAWANG", wilayah: "Telukjambe, Karawang", kategori: "Pantura Karawang" },
+    { kode: "3441312", nama: "SPBU KARAWANG TIMUR JOHAR", alamat: "JL. RAYA KARAWANG TIMUR / JOHAR, KARAWANG", wilayah: "Karawang Timur", kategori: "Pantura Karawang" },
+    { kode: "3441315", nama: "SPBU RAYA KLARI TERMINAL", alamat: "JL. RAYA KLARI (DEKAT TERMINAL KLARI), KARAWANG", wilayah: "Klari, Karawang", kategori: "Pantura Karawang" },
+    { kode: "3441318", nama: "SPBU RAYA KLARI KOPEL", alamat: "JL. RAYA KLARI - KOPEL, KARAWANG", wilayah: "Klari, Karawang", kategori: "Pantura Karawang" },
+    { kode: "3441320", nama: "SPBU RAYA KOSAMBI KLARI", alamat: "JL. RAYA KOSAMBI KLARI, KARAWANG", wilayah: "Klari, Karawang", kategori: "Pantura Karawang" },
+    { kode: "3441322", nama: "SPBU PANCAWATI KLARI", alamat: "JL. RAYA PANCAWATI KLARI, KARAWANG", wilayah: "Klari, Karawang", kategori: "Pantura Karawang" },
+    { kode: "3441325", nama: "SPBU PURWASARI CENGKONG", alamat: "JL. RAYA PURWASARI / CENGKONG, KARAWANG", wilayah: "Purwasari, Karawang", kategori: "Pantura Karawang" },
+    { kode: "3441328", nama: "SPBU RAYA DAWUAN CIKAMPEK", alamat: "JL. RAYA DAWUAN CIKAMPEK, KARAWANG", wilayah: "Cikampek, Karawang", kategori: "Pantura Karawang" },
+    { kode: "3441330", nama: "SPBU SUDIRMAN CIKAMPEK FLYOVER", alamat: "JL. JEND. SUDIRMAN CIKAMPEK (FLYOVER), KARAWANG", wilayah: "Cikampek, Karawang", kategori: "Pantura Karawang" },
+    { kode: "3441332", nama: "SPBU AHMAD YANI CIKAMPEK KOTA", alamat: "JL. AHMAD YANI CIKAMPEK KOTA, KARAWANG", wilayah: "Cikampek, Karawang", kategori: "Pantura Karawang" },
+    { kode: "3441335", nama: "SPBU CIKAMPEK TIMUR PANGULAH", alamat: "JL. RAYA CIKAMPEK TIMUR / PANGULAH, KARAWANG", wilayah: "Cikampek, Karawang", kategori: "Pantura Karawang" },
+    { kode: "3441338", nama: "SPBU PANTURA JATISARI", alamat: "JL. RAYA JATISARI (PANTURA), KARAWANG", wilayah: "Jatisari, Karawang", kategori: "Pantura Karawang" },
+    { kode: "3441341", nama: "SPBU BALONGGANDU JATISARI", alamat: "JL. RAYA BALONGGANDU JATISARI, KARAWANG", wilayah: "Jatisari, Karawang", kategori: "Pantura Karawang" },
+    { kode: "3441344", nama: "SPBU CICINDE BANYUSARI", alamat: "JL. RAYA CICINDE / BANYUSARI, KARAWANG", wilayah: "Banyusari, Karawang", kategori: "Pantura Karawang" },
+    { kode: "3441347", nama: "SPBU RAYA CILAMAYA WETAN", alamat: "JL. RAYA CILAMAYA WETAN, KARAWANG", wilayah: "Cilamaya, Karawang", kategori: "Pantura Karawang" },
+    { kode: "3441349", nama: "SPBU CILAMAYA KULON KRASAK", alamat: "JL. RAYA CILAMAYA KULON (KRASAK), KARAWANG", wilayah: "Cilamaya, Karawang", kategori: "Pantura Karawang" },
+    { kode: "3441352", nama: "SPBU RAYA TEMPURAN KARAWANG", alamat: "JL. RAYA TEMPURAN, KARAWANG", wilayah: "Tempuran, Karawang", kategori: "Pantura Karawang" },
+    { kode: "3441355", nama: "SPBU RAYA RENGASDENGKLOK", alamat: "JL. RAYA RENGASDENGKLOK, KARAWANG", wilayah: "Rengasdengklok, Karawang", kategori: "Pantura Karawang" },
+
+    // --- PANTURA INDRAMAYU & CIREBON (18 SPBU) ---
+    { kode: "3445201", nama: "SPBU PANTURA SUKRA INDRAMAYU", alamat: "JL. RAYA PANTURA SUKRA, INDRAMAYU", wilayah: "Sukra, Indramayu", kategori: "Pantura Indramayu-Cirebon" },
+    { kode: "3445203", nama: "SPBU PANTURA PATROL INDRAMAYU", alamat: "JL. RAYA PANTURA PATROL, INDRAMAYU", wilayah: "Patrol, Indramayu", kategori: "Pantura Indramayu-Cirebon" },
+    { kode: "3445205", nama: "SPBU PANTURA ERETAN KULON", alamat: "JL. RAYA PANTURA ERETAN KULON (KANDANGHAUR), INDRAMAYU", wilayah: "Eretan, Indramayu", kategori: "Pantura Indramayu-Cirebon" },
+    { kode: "3445207", nama: "SPBU PANTURA ERETAN WETAN", alamat: "JL. RAYA PANTURA ERETAN WETAN, INDRAMAYU", wilayah: "Eretan, Indramayu", kategori: "Pantura Indramayu-Cirebon" },
+    { kode: "3445209", nama: "SPBU PANTURA LOSARANG", alamat: "JL. RAYA PANTURA LOSARANG, INDRAMAYU", wilayah: "Losarang, Indramayu", kategori: "Pantura Indramayu-Cirebon" },
+    { kode: "3445212", nama: "SPBU PANTURA LOHBENER", alamat: "JL. RAYA PANTURA LOHBENER, INDRAMAYU", wilayah: "Lohbener, Indramayu", kategori: "Pantura Indramayu-Cirebon" },
+    { kode: "3445215", nama: "SPBU JATIBARANG (JTB) INDRAMAYU", alamat: "JL. RAYA JATIBARANG, INDRAMAYU", wilayah: "Jatibarang, Indramayu", kategori: "Pantura Indramayu-Cirebon" },
+    { kode: "3445218", nama: "SPBU SEGERAN JUNTINYUAT", alamat: "JL. RAYA SEGERAN JUNTINYUAT, INDRAMAYU", wilayah: "Segeran, Indramayu", kategori: "Pantura Indramayu-Cirebon" },
+    { kode: "3445221", nama: "SPBU KARANGAMPEL INDRAMAYU", alamat: "JL. RAYA KARANGAMPEL, INDRAMAYU", wilayah: "Karangampel, Indramayu", kategori: "Pantura Indramayu-Cirebon" },
+    { kode: "3445224", nama: "SPBU CELENG LOHBENER", alamat: "JL. RAYA CELENG LOHBENER, INDRAMAYU", wilayah: "Lohbener, Indramayu", kategori: "Pantura Indramayu-Cirebon" },
+    { kode: "3445227", nama: "SPBU HAURGEULIS INDRAMAYU", alamat: "JL. RAYA HAURGEULIS, INDRAMAYU", wilayah: "Haurgeulis, Indramayu", kategori: "Pantura Indramayu-Cirebon" },
+    { kode: "3445101", nama: "SPBU PANTURA ARJAWINANGUN", alamat: "JL. RAYA PANTURA ARJAWINANGUN, CIREBON", wilayah: "Arjawinangun, Cirebon", kategori: "Pantura Indramayu-Cirebon" },
+    { kode: "3445104", nama: "SPBU PALIMANAN CIREBON", alamat: "JL. RAYA PALIMANAN, KAB. CIREBON", wilayah: "Palimanan, Cirebon", kategori: "Pantura Indramayu-Cirebon" },
+    { kode: "3445107", nama: "SPBU PLERED WERU CIREBON", alamat: "JL. RAYA PLERED WERU, CIREBON", wilayah: "Weru, Cirebon", kategori: "Pantura Indramayu-Cirebon" },
+    { kode: "3445110", nama: "SPBU SUNAN GUNUNG JATI CIREBON", alamat: "JL. RAYA SUNAN GUNUNG JATI (GN JATI), CIREBON", wilayah: "Gunung Jati, Cirebon", kategori: "Pantura Indramayu-Cirebon" },
+    { kode: "3445114", nama: "SPBU BYPASS BRIGJEN DHARSONO", alamat: "JL. BRIGJEN DHARSONO BY PASS, KOTA CIREBON", wilayah: "Kota Cirebon", kategori: "Pantura Indramayu-Cirebon" },
+    { kode: "3445118", nama: "SPBU RAYA MUNDU CIREBON", alamat: "JL. RAYA MUNDU, KAB. CIREBON", wilayah: "Mundu, Cirebon", kategori: "Pantura Indramayu-Cirebon" },
+    { kode: "3445122", nama: "SPBU RAYA LOSARI CIREBON", alamat: "JL. RAYA LOSARI, KAB. CIREBON", wilayah: "Losari, Cirebon", kategori: "Pantura Indramayu-Cirebon" },
+
+    // --- REST AREA TOL JAPEK & CIPALI (12 SPBU) ---
+    { kode: "3417545", nama: "SPBU REST AREA KM 19A TOL JAPEK", alamat: "TOL JAKARTA-CIKAMPEK KM 19A, TAMBUN BEKASI", wilayah: "Tol Japek, Bekasi", kategori: "Tol Japek & Cipali" },
+    { kode: "3417548", nama: "SPBU REST AREA KM 39A TOL JAPEK", alamat: "TOL JAKARTA-CIKAMPEK KM 39A, CIKARANG PUSAT", wilayah: "Tol Japek, Bekasi", kategori: "Tol Japek & Cipali" },
+    { kode: "3441360", nama: "SPBU REST AREA KM 42B TOL JAPEK", alamat: "TOL JAKARTA-CIKAMPEK KM 42B, KARAWANG BARAT", wilayah: "Tol Japek, Karawang", kategori: "Tol Japek & Cipali" },
+    { kode: "3441362", nama: "SPBU REST AREA KM 52B TOL JAPEK", alamat: "TOL JAKARTA-CIKAMPEK KM 52B, KARAWANG TIMUR", wilayah: "Tol Japek, Karawang", kategori: "Tol Japek & Cipali" },
+    { kode: "3441365", nama: "SPBU REST AREA KM 57A TOL JAPEK", alamat: "TOL JAKARTA-CIKAMPEK KM 57A, KLARI KARAWANG", wilayah: "Tol Japek, Karawang", kategori: "Tol Japek & Cipali" },
+    { kode: "3441368", nama: "SPBU REST AREA KM 62B TOL JAPEK", alamat: "TOL JAKARTA-CIKAMPEK KM 62B, DAWUAN CIKAMPEK", wilayah: "Tol Japek, Karawang", kategori: "Tol Japek & Cipali" },
+    { kode: "3441250", nama: "SPBU REST AREA KM 86A TOL CIPALI", alamat: "TOL CIPALI KM 86A, SUBANG", wilayah: "Tol Cipali, Subang", kategori: "Tol Japek & Cipali" },
+    { kode: "3441251", nama: "SPBU REST AREA KM 86B TOL CIPALI", alamat: "TOL CIPALI KM 86B, SUBANG", wilayah: "Tol Cipali, Subang", kategori: "Tol Japek & Cipali" },
+    { kode: "3441254", nama: "SPBU REST AREA KM 102A TOL CIPALI", alamat: "TOL CIPALI KM 102A, KALIJATI SUBANG", wilayah: "Tol Cipali, Subang", kategori: "Tol Japek & Cipali" },
+    { kode: "3441255", nama: "SPBU REST AREA KM 101B TOL CIPALI", alamat: "TOL CIPALI KM 101B, SUBANG", wilayah: "Tol Cipali, Subang", kategori: "Tol Japek & Cipali" },
+    { kode: "3445230", nama: "SPBU REST AREA KM 130A TOL CIPALI", alamat: "TOL CIPALI KM 130A, INDRAMAYU", wilayah: "Tol Cipali, Indramayu", kategori: "Tol Japek & Cipali" },
+    { kode: "3445231", nama: "SPBU REST AREA KM 130B TOL CIPALI", alamat: "TOL CIPALI KM 130B, INDRAMAYU", wilayah: "Tol Cipali, Indramayu", kategori: "Tol Japek & Cipali" },
+
+    // --- JABODETABEK & JAWA BARAT LAINNYA (15 SPBU) ---
+    { kode: "3110202", nama: "SPBU ABDUL MUIS JAKPUS", alamat: "JL. ABDUL MUIS NO. 59, JAKARTA PUSAT", wilayah: "Jakarta Pusat", kategori: "Jabodetabek & Jabar" },
+    { kode: "3112802", nama: "SPBU MT HARYONO JAKSEL", alamat: "JL. LETJEN MT HARYONO, JAKARTA SELATAN", wilayah: "Jakarta Selatan", kategori: "Jabodetabek & Jabar" },
+    { kode: "3113101", nama: "SPBU PRAMUKA JAKTIM", alamat: "JL. PRAMUKA RAYA, JAKARTA TIMUR", wilayah: "Jakarta Timur", kategori: "Jabodetabek & Jabar" },
+    { kode: "3114301", nama: "SPBU YOS SUDARSO TANJUNG PRIOK", alamat: "JL. YOS SUDARSO, TANJUNG PRIOK, JAKARTA UTARA", wilayah: "Jakarta Utara", kategori: "Jabodetabek & Jabar" },
+    { kode: "3413901", nama: "SPBU RAYA BEKASI CAKUNG", alamat: "JL. RAYA BEKASI CAKUNG, JAKARTA TIMUR", wilayah: "Cakung, Jakarta Timur", kategori: "Jabodetabek & Jabar" },
+    { kode: "3441101", nama: "SPBU RAYA SADANG PURWAKARTA", alamat: "JL. RAYA SADANG, PURWAKARTA", wilayah: "Purwakarta", kategori: "Jabodetabek & Jabar" },
+    { kode: "3441104", nama: "SPBU RAYA CIKOPO PURWAKARTA", alamat: "JL. RAYA CIKOPO, PURWAKARTA", wilayah: "Purwakarta", kategori: "Jabodetabek & Jabar" },
+    { kode: "3441108", nama: "SPBU VETERAN PURWAKARTA", alamat: "JL. VETERAN CISEUREUH, PURWAKARTA", wilayah: "Purwakarta", kategori: "Jabodetabek & Jabar" },
+    { kode: "3416401", nama: "SPBU MARGONDA RAYA DEPOK", alamat: "JL. MARGONDA RAYA NO. 240, DEPOK", wilayah: "Depok", kategori: "Jabodetabek & Jabar" },
+    { kode: "3416101", nama: "SPBU PAJAJARAN BOGOR", alamat: "JL. RAYA PAJAJARAN, KOTA BOGOR", wilayah: "Bogor", kategori: "Jabodetabek & Jabar" },
+    { kode: "3415101", nama: "SPBU SUDIRMAN TANGERANG", alamat: "JL. JEND. SUDIRMAN, KOTA TANGERANG", wilayah: "Tangerang", kategori: "Jabodetabek & Jabar" },
+    { kode: "3140101", nama: "SPBU DAGO BANDUNG", alamat: "JL. IR. H. DJUANDA (DAGO), BANDUNG", wilayah: "Bandung", kategori: "Jabodetabek & Jabar" },
+    { kode: "3440201", nama: "SPBU SOEKARNO HATTA BANDUNG", alamat: "JL. SOEKARNO HATTA, BANDUNG", wilayah: "Bandung", kategori: "Jabodetabek & Jabar" },
+    { kode: "3440501", nama: "SPBU PADALARANG BANDUNG BARAT", alamat: "JL. RAYA PADALARANG, BANDUNG BARAT", wilayah: "Bandung Barat", kategori: "Jabodetabek & Jabar" },
+    { kode: "3445301", nama: "SPBU RAYA SUMEDANG", alamat: "JL. RAYA SUMEDANG, KAB. SUMEDANG", wilayah: "Sumedang", kategori: "Jabodetabek & Jabar" }
+  ];
+
+  const DEFAULT_PRODUK = [
+    { nama: "BIO SOLAR", harga: 6800, subsidi: 14080 },
+    { nama: "PERTALITE", harga: 10000, subsidi: 2500 },
+    { nama: "DEXLITE", harga: 13500, subsidi: 0 },
+    { nama: "PERTAMAX", harga: 12950, subsidi: 0 },
+    { nama: "PERTAMAX TURBO", harga: 14400, subsidi: 0 }
+  ];
+
+  const DEFAULT_TEMPLATES = [
+    { label: "pusakanagara 3441201", kode: "3441201", nama: "SPBU RAYA PUSAKA NEGARA", alamat: "JL. RAYA PUSAKA NEGARA, SUBANG", footer: "" },
+    { label: "kebondanas, patimban", kode: "3441231", nama: "SPBU AKSES PATIMBAN KEBONDANAS", alamat: "JL. RAYA AKSES PELABUHAN PATIMBAN, KEBONDANAS, SUBANG", footer: "" },
+    { label: "patimban kebondanas subang", kode: "3441233", nama: "SPBU KEBONDANAS PATIMBAN", alamat: "JL. RAYA KEBONDANAS - PATIMBAN, SUBANG", footer: "" },
+    { label: "karawang barat", kode: "3441303", nama: "SPBU INTERCHANGE KARAWANG BARAT", alamat: "JL. INTERCHANGE KARAWANG BARAT, KARAWANG", footer: "" },
+    { label: "karawang timur, klari", kode: "3441315", nama: "SPBU RAYA KLARI TERMINAL", alamat: "JL. RAYA KLARI (DEKAT TERMINAL KLARI), KARAWANG", footer: "" },
+    { label: "cilamaya", kode: "3441347", nama: "SPBU RAYA CILAMAYA WETAN", alamat: "JL. RAYA CILAMAYA WETAN, KARAWANG", footer: "" },
+    { label: "Tambun", kode: "3417501", nama: "SPBU SULTAN HASANUDIN TAMBUN", alamat: "JL. SULTAN HASANUDIN TAMBUN SELATAN, BEKASI", footer: "" },
+    { label: "eretan", kode: "3445205", nama: "SPBU PANTURA ERETAN KULON", alamat: "JL. RAYA PANTURA ERETAN KULON (KANDANGHAUR), INDRAMAYU", footer: "" },
+    { label: "jtb (jatibarang)", kode: "3445215", nama: "SPBU JATIBARANG (JTB) INDRAMAYU", alamat: "JL. RAYA JATIBARANG, INDRAMAYU", footer: "" },
+    { label: "SEGERAN", kode: "3445218", nama: "SPBU SEGERAN JUNTINYUAT", alamat: "JL. RAYA SEGERAN JUNTINYUAT, INDRAMAYU", footer: "" },
+    { label: "gn jati", kode: "3445110", nama: "SPBU SUNAN GUNUNG JATI CIREBON", alamat: "JL. RAYA SUNAN GUNUNG JATI (GN JATI), CIREBON", footer: "" }
+  ];
+
+  const OPERATOR_LIST = [
+    "ANO", "DEDI", "AGUS", "RIZKY", "HENDRA", "RINA", "SITI", "BUDI", "AHMAD", "YUSUF",
+    "ASEP", "DADANG", "UJANG", "EKO", "WAHYU", "FAUZI", "BAYU", "DEWI", "PUTRI", "ARIF",
+    "TONI", "RUDI", "NANDA", "ILHAM", "ANDI", "FAHMI", "RENDI", "DANI", "FAJAR", "HADI",
+    "CECEP", "YANTO", "SLAMET", "IRFAN", "DENI", "WAWAN", "JOKO", "TEGUH", "FIRMAN", "BAGAS",
+    "GALIH", "REZA", "ADIT", "YOGA", "NUGROHO", "SARI", "WULAN", "LINA", "YUDI", "SUPRI"
+  ];
+
+  const HARI_ID = ["Minggu", "Senin", "Selasa", "Rabu", "Kamis", "Jumat", "Sabtu"];
+  const BULAN_ID = ["Januari", "Februari", "Maret", "April", "Mei", "Juni", "Juli", "Agustus", "September", "Oktober", "November", "Desember"];
+
+  let produkList = [];
+  let templateList = [];
+  let activeSpbu = Object.assign({ footer: "" }, SPBU_DATABASE[0]);
+  let selectedSpbuCategory = "Semua";
+  let settings = { mode: "native_bt", width: 32, feed: 3, boldHdr: true, printLogo: true };
+  let savedPrinterAddress = localStorage.getItem("spbu_bt_address") || "";
+  let savedPrinterName = localStorage.getItem("spbu_bt_name") || "";
+  let customLogoDataUrl = "";
+  let customLogoImg = null;
+  let bleCharacteristic = null;
+
+  // Logo PERTAMINA Hitam-Putih Presisi Tinggi
+  const DEFAULT_PERTAMINA_SVG = `
+    <svg viewBox="0 0 360 76" xmlns="http://www.w3.org/2000/svg" style="width: 196px; max-width: 100%; height: auto; display: block;">
+      <rect width="360" height="76" fill="#FFFFFF"/>
+      <path d="M51 8 H74 Q79 8 82 12 L97 31 Q99 34 95 34 H72 Q67 34 64 30 L49 11 Q47 8 51 8 Z" fill="#000000"/>
+      <path d="M37 38 H61 Q64 38 62 41 L39 69 Q36 72 31 72 H10 Q6 72 8 69 L31 41 Q34 38 37 38 Z" fill="#000000"/>
+      <path d="M68 38 H95 Q99 38 97 41 L82 60 Q79 64 74 64 H51 Q47 64 49 61 L64 41 Q66 38 68 38 Z" fill="#000000"/>
+      <text x="112" y="55" font-family="Inter, Arial, Helvetica, sans-serif" font-weight="800" font-size="37" letter-spacing="1.5" fill="#000000">PERTAMINA</text>
+    </svg>
+  `;
+
+  // =========================================================================
+  // 2. LOCALSTORAGE
+  // =========================================================================
+  function loadAllStorage() {
+    try {
+      produkList = JSON.parse(localStorage.getItem("spbu_produk_v4")) || JSON.parse(JSON.stringify(DEFAULT_PRODUK));
+      templateList = JSON.parse(localStorage.getItem("spbu_templates_v4")) || JSON.parse(JSON.stringify(DEFAULT_TEMPLATES));
+      const savedSet = JSON.parse(localStorage.getItem("spbu_settings_v4") || "{}");
+      const defaultMode = (window.Capacitor && window.Capacitor.Plugins && window.Capacitor.Plugins.BluetoothPrinter) ? "native_bt" : "rawbt";
+      settings = Object.assign({ mode: defaultMode, width: 32, feed: 3, boldHdr: true, printLogo: true }, savedSet);
+      customLogoDataUrl = localStorage.getItem("spbu_custom_logo_v4") || "";
+      const savedToggles = JSON.parse(localStorage.getItem("spbu_toggles_v4") || "{}");
+      ["tg-waktu", "tg-pompa", "tg-shift", "tg-notrans", "tg-operator", "tg-plat", "tg-odo", "chk-auto-op"].forEach(id => {
+        const el = document.getElementById(id);
+        if (el && typeof savedToggles[id] === "boolean") el.checked = savedToggles[id];
+      });
+    } catch (e) {
+      produkList = JSON.parse(JSON.stringify(DEFAULT_PRODUK));
+      templateList = JSON.parse(JSON.stringify(DEFAULT_TEMPLATES));
+      customLogoDataUrl = "";
+    }
+
+    const elMode = document.getElementById("set-mode-cetak");
+    const elW = document.getElementById("set-width");
+    const elF = document.getElementById("set-feed");
+    const elBold = document.getElementById("set-bold-hdr");
+    const elLogo = document.getElementById("set-print-logo");
+
+    if (elMode) elMode.value = settings.mode;
+    if (elW) elW.value = settings.width;
+    if (elF) elF.value = settings.feed;
+    if (elBold) elBold.checked = settings.boldHdr;
+    if (elLogo) elLogo.checked = settings.printLogo !== false;
+
+    loadCustomLogoImage();
+    renderLogoPreview();
+    updateNativeBtStatus();
+  }
+
+  function saveProdukStorage() {
+    try { localStorage.setItem("spbu_produk_v4", JSON.stringify(produkList)); } catch (e) {}
+  }
+
+  function saveTemplateStorage() {
+    try { localStorage.setItem("spbu_templates_v4", JSON.stringify(templateList)); } catch (e) {}
+  }
+
+  function saveSettings() {
+    settings.mode = document.getElementById("set-mode-cetak").value;
+    settings.width = Math.max(28, Math.min(42, Number(document.getElementById("set-width").value) || 32));
+    settings.feed = Math.max(0, Math.min(6, Number(document.getElementById("set-feed").value) || 3));
+    settings.boldHdr = document.getElementById("set-bold-hdr").checked;
+    settings.printLogo = document.getElementById("set-print-logo").checked;
+    try { localStorage.setItem("spbu_settings_v4", JSON.stringify(settings)); } catch (e) {}
+  }
+
+  function saveToggles() {
+    const obj = {};
+    ["tg-waktu", "tg-pompa", "tg-shift", "tg-notrans", "tg-operator", "tg-plat", "tg-odo", "chk-auto-op"].forEach(id => {
+      const el = document.getElementById(id);
+      if (el) obj[id] = el.checked;
+    });
+    try { localStorage.setItem("spbu_toggles_v4", JSON.stringify(obj)); } catch (e) {}
+  }
+
+  function resetAllData() {
+    try {
+      localStorage.removeItem("spbu_produk_v4");
+      localStorage.removeItem("spbu_templates_v4");
+      localStorage.removeItem("spbu_settings_v4");
+      localStorage.removeItem("spbu_toggles_v4");
+      localStorage.removeItem("spbu_custom_logo_v4");
+    } catch (e) {}
+    customLogoDataUrl = "";
+    customLogoImg = null;
+    loadAllStorage();
+    populateProdukSelect();
+    renderProdukTab();
+    renderTemplateTab();
+    applySpbuObj(Object.assign({ footer: "" }, SPBU_DATABASE[0]));
+    showToast("Data direset ke default!");
+  }
+
+  // =========================================================================
+  // 3. LOGO HITAM-PUTIH & ESC/POS RASTER BITMAP
+  // =========================================================================
+  function loadCustomLogoImage() {
+    if (!customLogoDataUrl) {
+      customLogoImg = null;
+      return;
+    }
+    const img = new Image();
+    img.onload = () => {
+      customLogoImg = img;
+      renderLogoPreview();
+    };
+    img.src = customLogoDataUrl;
+  }
+
+  function renderLogoPreview() {
+    const html = customLogoDataUrl
+      ? `<img src="${customLogoDataUrl}" alt="Logo Struk" style="max-width: 210px; max-height: 54px; object-fit: contain; display: block;">`
+      : DEFAULT_PERTAMINA_SVG;
+    const elStruk = document.getElementById("logo-bbm");
+    const elSet = document.getElementById("settings-logo-preview");
+    if (elStruk) elStruk.innerHTML = html;
+    if (elSet) elSet.innerHTML = html;
+  }
+
+  function handleCustomLogoUpload(event) {
+    const file = event.target.files && event.target.files[0];
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onload = e => {
+      const img = new Image();
+      img.onload = () => {
+        const maxW = 320, maxH = 80;
+        const scale = Math.min(maxW / img.width, maxH / img.height, 1);
+        const w = Math.max(16, Math.round(img.width * scale));
+        const h = Math.max(16, Math.round(img.height * scale));
+        const c = document.createElement("canvas");
+        c.width = w;
+        c.height = h;
+        const ctx = c.getContext("2d");
+        ctx.fillStyle = "#FFFFFF";
+        ctx.fillRect(0, 0, w, h);
+        ctx.drawImage(img, 0, 0, w, h);
+        const imgData = ctx.getImageData(0, 0, w, h);
+        const d = imgData.data;
+        for (let i = 0; i < d.length; i += 4) {
+          const gray = 0.299 * d[i] + 0.587 * d[i + 1] + 0.114 * d[i + 2];
+          const bw = gray < 155 ? 0 : 255;
+          d[i] = d[i + 1] = d[i + 2] = bw;
+          d[i + 3] = 255;
+        }
+        ctx.putImageData(imgData, 0, 0);
+        customLogoDataUrl = c.toDataURL("image/png");
+        try { localStorage.setItem("spbu_custom_logo_v4", customLogoDataUrl); } catch (err) {}
+        loadCustomLogoImage();
+        renderLogoPreview();
+        updatePreview();
+        showToast("Logo custom monokrom disimpan!");
+      };
+      img.src = e.target.result;
+    };
+    reader.readAsDataURL(file);
+    event.target.value = "";
+  }
+
+  function resetCustomLogo() {
+    customLogoDataUrl = "";
+    customLogoImg = null;
+    try { localStorage.removeItem("spbu_custom_logo_v4"); } catch (e) {}
+    renderLogoPreview();
+    updatePreview();
+    showToast("Logo dikembalikan ke PERTAMINA Default!");
+  }
+
+  function drawDefaultPertaminaLogoToCanvas(ctx, offsetX, offsetY, targetWidth) {
+    const scale = targetWidth / 360;
+    ctx.save();
+    ctx.translate(offsetX, offsetY);
+    ctx.scale(scale, scale);
+    ctx.fillStyle = "#000000";
+
+    ctx.beginPath();
+    ctx.moveTo(51, 8); ctx.lineTo(74, 8); ctx.quadraticCurveTo(79, 8, 82, 12);
+    ctx.lineTo(97, 31); ctx.quadraticCurveTo(99, 34, 95, 34);
+    ctx.lineTo(72, 34); ctx.quadraticCurveTo(67, 34, 64, 30);
+    ctx.lineTo(49, 11); ctx.quadraticCurveTo(47, 8, 51, 8);
+    ctx.closePath(); ctx.fill();
+
+    ctx.beginPath();
+    ctx.moveTo(37, 38); ctx.lineTo(61, 38); ctx.quadraticCurveTo(64, 38, 62, 41);
+    ctx.lineTo(39, 69); ctx.quadraticCurveTo(36, 72, 31, 72);
+    ctx.lineTo(10, 72); ctx.quadraticCurveTo(6, 72, 8, 69);
+    ctx.lineTo(31, 41); ctx.quadraticCurveTo(34, 38, 37, 38);
+    ctx.closePath(); ctx.fill();
+
+    ctx.beginPath();
+    ctx.moveTo(68, 38); ctx.lineTo(95, 38); ctx.quadraticCurveTo(99, 38, 97, 41);
+    ctx.lineTo(82, 60); ctx.quadraticCurveTo(79, 64, 74, 64);
+    ctx.lineTo(51, 64); ctx.quadraticCurveTo(47, 64, 49, 61);
+    ctx.lineTo(64, 41); ctx.quadraticCurveTo(66, 38, 68, 38);
+    ctx.closePath(); ctx.fill();
+
+    ctx.font = "800 37px Inter, Arial, Helvetica, sans-serif";
+    ctx.textBaseline = "alphabetic";
+    ctx.fillText("PERTAMINA", 112, 55);
+    ctx.restore();
+    return Math.round(76 * scale);
+  }
+
+  function getLogoEscPosRasterBytes() {
+    const width = 384;
+    let height = 72;
+    const c = document.createElement("canvas");
+    c.width = width;
+    const ctx = c.getContext("2d");
+
+    if (customLogoImg) {
+      const maxLogoW = 320, maxLogoH = 88;
+      const sc = Math.min(maxLogoW / customLogoImg.width, maxLogoH / customLogoImg.height, 1);
+      const dw = Math.round(customLogoImg.width * sc);
+      const dh = Math.round(customLogoImg.height * sc);
+      height = dh + 8;
+      c.height = height;
+      ctx.fillStyle = "#FFFFFF";
+      ctx.fillRect(0, 0, width, height);
+      ctx.drawImage(customLogoImg, Math.floor((width - dw) / 2), 4, dw, dh);
+    } else {
+      const targetW = 300;
+      const dh = Math.round((76 / 360) * targetW);
+      height = dh + 8;
+      c.height = height;
+      ctx.fillStyle = "#FFFFFF";
+      ctx.fillRect(0, 0, width, height);
+      drawDefaultPertaminaLogoToCanvas(ctx, Math.floor((width - targetW) / 2), 4, targetW);
+    }
+
+    const imgData = ctx.getImageData(0, 0, width, height).data;
+    const widthBytes = width / 8;
+    const bytes = [
+      0x1B, 0x61, 0x01,
+      0x1D, 0x76, 0x30, 0x00,
+      widthBytes & 0xFF, (widthBytes >> 8) & 0xFF,
+      height & 0xFF, (height >> 8) & 0xFF
+    ];
+
+    for (let y = 0; y < height; y++) {
+      for (let xByte = 0; xByte < widthBytes; xByte++) {
+        let b = 0;
+        for (let bit = 0; bit < 8; bit++) {
+          const x = xByte * 8 + bit;
+          const idx = (y * width + x) * 4;
+          const gray = 0.299 * imgData[idx] + 0.587 * imgData[idx + 1] + 0.114 * imgData[idx + 2];
+          if (gray < 145) b |= (0x80 >> bit);
+        }
+        bytes.push(b);
+      }
+    }
+    bytes.push(0x0A, 0x1B, 0x61, 0x00);
+    return bytes;
+  }
+
+  // =========================================================================
+  // 4. NAVIGASI TAB, MODAL & TOAST
+  // =========================================================================
+  function switchTab(name) {
+    document.querySelectorAll(".tab-page").forEach(p => p.classList.remove("active"));
+    document.querySelectorAll(".nav-btn").forEach(b => b.classList.remove("active"));
+    const page = document.getElementById("tab-" + name);
+    const nav = document.getElementById("nav-" + name);
+    if (page) page.classList.add("active");
+    if (nav) nav.classList.add("active");
+    window.scrollTo({ top: 0, behavior: "smooth" });
+    if (name === "produk") renderProdukTab();
+    if (name === "template") renderTemplateTab();
+    if (name === "tol") updateTolPreview();
+  }
+
+  function openModal(id) {
+    const el = document.getElementById(id);
+    if (el) el.classList.add("open");
+  }
+
+  function closeModal(id) {
+    const el = document.getElementById(id);
+    if (el) el.classList.remove("open");
+  }
+
+  function openPreviewModal() {
+    updatePreview();
+    openModal("modal-preview");
+    const bodyEl = document.getElementById("modal-preview-body");
+    if (bodyEl) bodyEl.scrollTop = 0;
+  }
+
+  let toastTimer;
+  function showToast(msg) {
+    const el = document.getElementById("toast");
+    if (!el) return;
+    el.textContent = msg;
+    el.style.display = "block";
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => { el.style.display = "none"; }, 2400);
+  }
+
+  // =========================================================================
+  // 5. UTILITAS FORMAT TEKS 32 KARAKTER
+  // =========================================================================
+  function fmtNum(n) {
+    return Math.round(Number(n) || 0).toString().replace(/\B(?=(\d{3})+(?!\d))/g, ",");
+  }
+  function getLineWidth() { return settings.width || 32; }
+  function wrapText(text, w) {
+    if (!text) return [];
+    const words = String(text).trim().split(/\s+/);
+    const lines = [];
+    let cur = "";
+    for (const word of words) {
+      if ((cur + (cur ? " " : "") + word).length <= w) cur += (cur ? " " : "") + word;
+      else { if (cur) lines.push(cur); cur = word.length > w ? word.slice(0, w) : word; }
+    }
+    if (cur) lines.push(cur);
+    return lines;
+  }
+  function centerLines(text, w = getLineWidth()) {
+    return wrapText(text, w).map(l => " ".repeat(Math.max(0, Math.floor((w - l.length) / 2))) + l);
+  }
+  function lrLine(l, r, w = getLineWidth()) {
+    l = String(l); r = String(r);
+    if (l.length + r.length + 1 > w) return l.slice(0, Math.max(0, w - r.length - 1)) + " " + r;
+    return l + " ".repeat(w - l.length - r.length) + r;
+  }
+  function kvLine(k, v, pos = 13) {
+    k = String(k);
+    return (k.length < pos ? k + " ".repeat(pos - k.length) : k + " ") + ": " + v;
+  }
+  function formatWaktuDDMMYYYY(val) {
+    const d = val ? new Date(val) : new Date();
+    const p = n => String(n).padStart(2, "0");
+    return `${p(d.getDate())}/${p(d.getMonth() + 1)}/${d.getFullYear()} ${p(d.getHours())}:${p(d.getMinutes())}:${p(d.getSeconds())}`;
+  }
+
+  // =========================================================================
+  // 6. SEARCH MODAL 114+ SPBU PANTURA & JABAR
+  // =========================================================================
+  function openSpbuModal() {
+    document.getElementById("search-spbu-modal").value = "";
+    renderFilterChips();
+    renderSpbuModal();
+    openModal("modal-spbu");
+  }
+
+  function renderFilterChips() {
+    const el = document.getElementById("spbu-filter-chips");
+    el.innerHTML = SPBU_CATEGORIES.map(cat => `
+      <button type="button" class="filter-chip ${selectedSpbuCategory === cat ? "active" : ""}" onclick="setSpbuCategory('${cat}')">${cat}</button>
+    `).join("");
+  }
+
+  function setSpbuCategory(cat) {
+    selectedSpbuCategory = cat;
+    renderFilterChips();
+    renderSpbuModal();
+  }
+
+  function renderSpbuModal() {
+    const rawQ = (document.getElementById("search-spbu-modal").value || "").toLowerCase().trim();
+    const terms = rawQ ? rawQ.split(/\s+/) : [];
+    const filtered = SPBU_DATABASE.filter(s => {
+      if (selectedSpbuCategory !== "Semua" && s.kategori !== selectedSpbuCategory) return false;
+      if (!terms.length) return true;
+      const hay = `${s.kode} ${s.nama} ${s.alamat} ${s.wilayah} ${s.kategori}`.toLowerCase();
+      return terms.every(t => hay.includes(t));
+    });
+
+    document.getElementById("spbu-count-label").textContent = `Menampilkan ${filtered.length} dari ${SPBU_DATABASE.length} SPBU`;
+    const el = document.getElementById("list-spbu-modal");
+    el.innerHTML = filtered.map(s => {
+      const idx = SPBU_DATABASE.indexOf(s);
+      return `
+        <div class="list-item-pill" style="align-items: flex-start; flex-direction: column; gap: 6px;">
+          <div style="width: 100%; display: flex; justify-content: space-between; align-items: center;">
+            <span class="spbu-badge">${s.kode}</span>
+            <span style="font-size: 10px; font-weight: 700; color: #64748B;">${s.kategori}</span>
+          </div>
+          <div>
+            <div style="font-size: 13px; font-weight: 700; color: #0F172A;">${s.nama}</div>
+            <div style="font-size: 11px; color: #64748B; margin-top: 2px;">${s.alamat}</div>
+          </div>
+          <div style="width: 100%; display: flex; gap: 6px; justify-content: flex-end; margin-top: 2px;">
+            <button type="button" class="btn-save-tpl-pill" onclick="saveSpbuToTemplate(${idx})">+ Template</button>
+            <button type="button" class="btn-edit-pill" onclick="selectSpbuFromDb(${idx})">Pilih</button>
+          </div>
+        </div>
+      `;
+    }).join("") || `<div style="text-align:center; padding: 26px; font-size:12px; color:#94A3B8;">SPBU tidak ditemukan.</div>`;
+  }
+
+  function selectSpbuFromDb(idx) {
+    const s = SPBU_DATABASE[idx];
+    if (!s) return;
+    applySpbuObj(Object.assign({ footer: "" }, s));
+    closeModal("modal-spbu");
+    showToast("SPBU dipilih: " + s.nama);
+  }
+
+  function saveSpbuToTemplate(idx) {
+    const s = SPBU_DATABASE[idx];
+    if (!s) return;
+    const exists = templateList.some(t => t.kode === s.kode && t.nama === s.nama);
+    if (exists) {
+      showToast("SPBU sudah ada di Daftar Template!");
+      return;
+    }
+    templateList.unshift({
+      label: s.wilayah + " - " + s.kode,
+      kode: s.kode,
+      nama: s.nama,
+      alamat: s.alamat,
+      footer: ""
+    });
+    saveTemplateStorage();
+    showToast("Disimpan ke Daftar Template!");
+  }
+
+  function applySpbuObj(obj) {
+    activeSpbu = obj;
+    document.getElementById("active-spbu-code").textContent = obj.kode || "-";
+    document.getElementById("active-spbu-wilayah").textContent = obj.wilayah || obj.kategori || "Template";
+    document.getElementById("active-spbu-name").textContent = obj.nama;
+    document.getElementById("active-spbu-addr").textContent = obj.alamat;
+    updatePreview();
+  }
+
+  // =========================================================================
+  // 7. TAB PRINT: FORMAT, WAKTU, KALKULATOR & RANDOMIZER
+  // =========================================================================
+  function onFormatChange() {
+    const sel = document.getElementById("sel-format");
+    const titles = {
+      pertamina_new: "Format Pertamina New",
+      pertamina_reg: "Format Pertamina Non-Subsidi",
+      pertamini: "Format Pertamini / Mini",
+      kustom: "Format Custom"
+    };
+    document.getElementById("hdr-format-title").textContent = titles[sel.value] || "Format Struk";
+    document.getElementById("box-kustom-hf").style.display = sel.value === "kustom" ? "block" : "none";
+    updatePreview();
+  }
+
+  function setWaktuNow() {
+    const now = new Date();
+    const p = n => String(n).padStart(2, "0");
+    const iso = `${now.getFullYear()}-${p(now.getMonth() + 1)}-${p(now.getDate())}T${p(now.getHours())}:${p(now.getMinutes())}:${p(now.getSeconds())}`;
+    document.getElementById("in-waktu").value = iso;
+    document.getElementById("tol-waktu").value = iso;
+    syncWaktuDisplay();
+    updatePreview();
+  }
+
+  function syncWaktuDisplay() {
+    const val = document.getElementById("in-waktu").value;
+    const d = val ? new Date(val) : new Date();
+    const p = n => String(n).padStart(2, "0");
+    document.getElementById("disp-tgl-id").textContent = `${HARI_ID[d.getDay()]}, ${d.getDate()} ${BULAN_ID[d.getMonth()]} ${d.getFullYear()}`;
+    document.getElementById("disp-jam-id").textContent = `${p(d.getHours())}:${p(d.getMinutes())}:${p(d.getSeconds())}`;
+  }
+
+  function toggleWaktuEdit() {
+    const b = document.getElementById("box-edit-waktu");
+    b.style.display = b.style.display === "none" ? "block" : "none";
+  }
+
+  function acakPompa() {
+    document.getElementById("in-pompa").value = Math.floor(1 + Math.random() * 10);
+    updatePreview();
+  }
+
+  function acakNoTrans() {
+    document.getElementById("in-notrans").value = String(Math.floor(1000000 + Math.random() * 9000000));
+    updatePreview();
+  }
+
+  function acakOperator() {
+    document.getElementById("in-operator").value = OPERATOR_LIST[Math.floor(Math.random() * OPERATOR_LIST.length)];
+    updatePreview();
+  }
+
+  function acakPlat() {
+    const pre = ["B", "T", "D", "E", "F"][Math.floor(Math.random() * 5)];
+    const num = Math.floor(1000 + Math.random() * 9000);
+    const abc = "ABCDEFGHJKLMNPRSTUVWXYZ";
+    const suf = Array.from({ length: 3 }, () => abc[Math.floor(Math.random() * abc.length)]).join("");
+    document.getElementById("in-plat").value = `${pre}${num}${suf}`;
+    updatePreview();
+  }
+
+  function populateProdukSelect() {
+    const sel = document.getElementById("sel-produk");
+    const prev = sel.value;
+    sel.innerHTML = produkList.map((p, i) => `<option value="${i}">${p.nama}</option>`).join("");
+    sel.value = prev && produkList[prev] ? prev : "0";
+    onProdukChange();
+  }
+
+  function onProdukChange() {
+    const idx = Number(document.getElementById("sel-produk").value) || 0;
+    const p = produkList[idx] || produkList[0];
+    if (!p) return;
+    document.getElementById("in-harga").value = p.harga;
+    document.getElementById("in-subsidi").value = p.subsidi;
+    hitungDariRupiah();
+  }
+
+  function hitungDariRupiah() {
+    const rp = Number(document.getElementById("in-rupiah").value) || 0;
+    const h = Number(document.getElementById("in-harga").value) || 1;
+    document.getElementById("in-liter").value = (rp / h).toFixed(2);
+    updatePreview();
+  }
+
+  function hitungDariLiter() {
+    const lt = Number(document.getElementById("in-liter").value) || 0;
+    const h = Number(document.getElementById("in-harga").value) || 0;
+    document.getElementById("in-rupiah").value = Math.round(lt * h);
+    updatePreview();
+  }
+
+  function setNominal(n) {
+    document.getElementById("in-rupiah").value = n;
+    hitungDariRupiah();
+  }
+
+  // =========================================================================
+  // 8. GENERATOR TEKS STRUK BBM & TOL (58MM / 32 CHARS)
+  // =========================================================================
+  function generateBBMLines() {
+    const w = getLineWidth();
+    const dash = "-".repeat(w);
+    const fmt = document.getElementById("sel-format").value;
+    const spbu = activeSpbu;
+    const pIdx = Number(document.getElementById("sel-produk").value) || 0;
+    const prodName = (produkList[pIdx] ? produkList[pIdx].nama : "BIO SOLAR").replace(/\s+/g, "_");
+
+    const hargaJual = Number(document.getElementById("in-harga").value) || 0;
+    const subsidiPerL = Number(document.getElementById("in-subsidi").value) || 0;
+    const hargaNonSub = hargaJual + subsidiPerL;
+    const rupiah = Number(document.getElementById("in-rupiah").value) || 0;
+    const liter = Number(document.getElementById("in-liter").value) || 0;
+    const metode = document.getElementById("sel-metode").value;
+
+    const onWaktu = document.getElementById("tg-waktu").checked;
+    const onPompa = document.getElementById("tg-pompa").checked;
+    const onShift = document.getElementById("tg-shift").checked;
+    const onTrans = document.getElementById("tg-notrans").checked;
+    const onOp = document.getElementById("tg-operator").checked;
+    const onPlat = document.getElementById("tg-plat").checked;
+    const onOdo = document.getElementById("tg-odo").checked;
+
+    const waktuStr = formatWaktuDDMMYYYY(document.getElementById("in-waktu").value);
+    const pompa = document.getElementById("in-pompa").value.trim();
+    const shift = document.getElementById("in-shift").value.trim();
+    const notrans = document.getElementById("in-notrans").value.trim();
+    const operator = document.getElementById("in-operator").value.trim().toUpperCase();
+    const plat = document.getElementById("in-plat").value.trim().toUpperCase();
+    const odo = document.getElementById("in-odo").value.trim();
+
+    let lines = [];
+
+    if (fmt === "kustom") {
+      const kHdr = document.getElementById("in-kustom-hdr").value.trim();
+      if (kHdr) lines.push(...centerLines(kHdr, w));
+    }
+    if (spbu.kode && fmt !== "pertamini") lines.push(...centerLines(spbu.kode, w));
+    if (spbu.nama) lines.push(...centerLines(spbu.nama.toUpperCase(), w));
+    if (spbu.alamat) lines.push(...centerLines(spbu.alamat.toUpperCase(), w));
+
+    if (onShift || onTrans) {
+      const l = onShift ? `Shift: ${shift}` : "";
+      const r = onTrans ? `No. Trans: ${notrans}` : "";
+      lines.push(l && r ? lrLine(l, r, w) : (l || r));
+    }
+    if (onWaktu) lines.push(`Waktu: ${waktuStr}`);
+    lines.push(dash);
+
+    if (onPompa && pompa) lines.push(kvLine("Pulau/Pompa", pompa, 13));
+    if (onOp && operator) lines.push(kvLine("Operator", operator, 13));
+    lines.push(kvLine("Jenis BBM", prodName, 13));
+    lines.push(kvLine("Volume", `${liter.toFixed(2)} liter`, 13));
+    lines.push(dash);
+
+    if (fmt === "pertamina_new") {
+      const totTanpaSub = Math.round(liter * hargaNonSub);
+      const totSub = Math.max(0, totTanpaSub - rupiah);
+
+      lines.push("Informasi Harga BBM (Rp/Liter)");
+      lines.push(kvLine("Harga Non Subsidi", fmtNum(hargaNonSub), 19));
+      lines.push(kvLine("Subsidi Pemerintah", fmtNum(subsidiPerL), 19));
+      lines.push(kvLine("Harga Jual", fmtNum(hargaJual), 19));
+      lines.push(dash);
+      lines.push("Total Penjualan (Rp)");
+      lines.push(kvLine("Tanpa Subsidi", fmtNum(totTanpaSub), 19));
+      lines.push(kvLine("Subsidi Pemerintah", fmtNum(totSub), 19));
+      lines.push(kvLine("Dibayar Konsumen", fmtNum(rupiah), 19));
+      lines.push(dash);
+      lines.push(lrLine(metode, fmtNum(rupiah), w));
+      lines.push(dash);
+      if (onPlat && plat) lines.push(`No. Plat : ${plat}`);
+      if (onOdo && odo) lines.push(`Odo/HP   : ${odo}`);
+      if ((onPlat && plat) || (onOdo && odo)) lines.push(dash);
+
+      const ftr = spbu.footer || `Anda mendapat subsidi dari Pemerintah sebesar Rp ${fmtNum(totSub)} (Perhitungan Subsidi Unaudited atau Estimasi). Gunakan BBM Subsidi secara bijak.`;
+      lines.push(...centerLines(ftr, w));
+    } else {
+      lines.push(kvLine("Harga/Liter", `Rp ${fmtNum(hargaJual)}`, 13));
+      lines.push(dash);
+      lines.push(lrLine("Total Harga", `Rp ${fmtNum(rupiah)}`, w));
+      lines.push(lrLine(metode, `Rp ${fmtNum(rupiah)}`, w));
+      lines.push(lrLine("Kembali", "Rp 0", w));
+      lines.push(dash);
+      if (onPlat && plat) lines.push(`No. Plat : ${plat}`);
+      if (onOdo && odo) lines.push(`Odo/HP   : ${odo}`);
+      if ((onPlat && plat) || (onOdo && odo)) lines.push(dash);
+
+      const ftr = fmt === "kustom"
+        ? document.getElementById("in-kustom-ftr").value.trim()
+        : (spbu.footer || "Terima kasih atas kunjungan Anda. Selamat jalan dan hati-hati.");
+      if (ftr) lines.push(...centerLines(ftr, w));
+    }
+
+    return lines;
+  }
+
+  function updatePreview() {
+    const fmt = document.getElementById("sel-format").value;
+    const showLogo = settings.printLogo !== false && (fmt === "pertamina_new" || fmt === "pertamina_reg");
+    const elLogo = document.getElementById("logo-bbm");
+    const elPre = document.getElementById("pre-bbm");
+    if (elLogo) elLogo.style.display = showLogo ? "flex" : "none";
+    if (elPre) elPre.textContent = generateBBMLines().join("\n");
+  }
+
+  function generateTolLines() {
+    const w = getLineWidth();
+    const dash = "-".repeat(w);
+    const op = document.getElementById("tol-operator").value;
+    const masuk = document.getElementById("tol-masuk").value;
+    const keluar = document.getElementById("tol-keluar").value;
+    const waktu = formatWaktuDDMMYYYY(document.getElementById("tol-waktu").value);
+    const gol = document.getElementById("tol-gol").value;
+    const tarif = Number(document.getElementById("tol-tarif").value) || 0;
+    const saldo = Number(document.getElementById("tol-saldo").value) || 0;
+    const resi = document.getElementById("tol-resi").value.trim();
+    const kartu = document.getElementById("tol-kartu").value.trim();
+
+    let lines = [];
+    lines.push(...centerLines(op, w));
+    lines.push(...centerLines("STRUK TRANSAKSI TOL", w));
+    lines.push(dash);
+    lines.push(kvLine("Waktu", waktu, 10));
+    lines.push(kvLine("Resi", resi, 10));
+    lines.push(dash);
+    lines.push(kvLine("Masuk", masuk, 10));
+    lines.push(kvLine("Keluar", keluar, 10));
+    lines.push(kvLine("Golongan", gol, 10));
+    lines.push(dash);
+    lines.push(lrLine("TARIF TOL", `Rp ${fmtNum(tarif)}`, w));
+    lines.push(lrLine("SISA SALDO", `Rp ${fmtNum(saldo)}`, w));
+    lines.push(dash);
+    lines.push(kvLine("E-Toll", kartu, 10));
+    lines.push(dash);
+    lines.push(...centerLines("Terima kasih. Patuhi rambu lalu lintas & batas kecepatan.", w));
+    return lines;
+  }
+
+  function updateTolPreview() {
+    const el = document.getElementById("pre-tol");
+    if (el) el.textContent = generateTolLines().join("\n");
+  }
+
+  // =========================================================================
+  // 9. TAB PRODUK & TAB TEMPLATE (CRUD)
+  // =========================================================================
+  function renderProdukTab() {
+    const el = document.getElementById("list-produk");
+    if (!el) return;
+    el.innerHTML = produkList.map((p, i) => `
+      <div class="list-item-pill">
+        <div style="flex: 1; cursor: pointer;" onclick="openProdukModal(${i})">
+          <div style="font-size: 13px; font-weight: 700; color: #0F172A;">${p.nama}</div>
+          <div style="font-size: 10px; color: #64748B;">Ketuk untuk edit</div>
+        </div>
+        <div style="font-size: 13px; font-weight: 700; color: #159E48; cursor: pointer;" onclick="openProdukModal(${i})">
+          ${fmtNum(p.harga)} + ${fmtNum(p.subsidi)}
+        </div>
+        <button type="button" class="btn-del-circle" onclick="hapusProduk(${i})">✕</button>
+      </div>
+    `).join("");
+  }
+
+  function openProdukModal(idx = null) {
+    document.getElementById("edit-produk-idx").value = idx === null ? "" : idx;
+    document.getElementById("modal-produk-title").textContent = idx === null ? "Tambah Produk" : "Edit Produk";
+    if (idx !== null && produkList[idx]) {
+      document.getElementById("mp-nama").value = produkList[idx].nama;
+      document.getElementById("mp-harga").value = produkList[idx].harga;
+      document.getElementById("mp-subsidi").value = produkList[idx].subsidi;
+    } else {
+      document.getElementById("mp-nama").value = "";
+      document.getElementById("mp-harga").value = "";
+      document.getElementById("mp-subsidi").value = 0;
+    }
+    openModal("modal-produk");
+  }
+
+  function saveProdukModal() {
+    const idx = document.getElementById("edit-produk-idx").value;
+    const nama = document.getElementById("mp-nama").value.trim().toUpperCase();
+    const harga = Number(document.getElementById("mp-harga").value) || 0;
+    const subsidi = Number(document.getElementById("mp-subsidi").value) || 0;
+    if (!nama || harga <= 0) { showToast("Isi nama produk & harga!"); return; }
+    if (idx === "") produkList.push({ nama, harga, subsidi });
+    else produkList[Number(idx)] = { nama, harga, subsidi };
+    saveProdukStorage();
+    populateProdukSelect();
+    renderProdukTab();
+    closeModal("modal-produk");
+    showToast("Produk disimpan!");
+  }
+
+  function hapusProduk(i) {
+    if (produkList.length <= 1) { showToast("Minimal harus ada 1 produk!"); return; }
+    produkList.splice(i, 1);
+    saveProdukStorage();
+    populateProdukSelect();
+    renderProdukTab();
+    showToast("Produk dihapus");
+  }
+
+  function renderTemplateTab() {
+    const q = (document.getElementById("search-tpl-tab").value || "").toLowerCase().trim();
+    const el = document.getElementById("list-template");
+    if (!el) return;
+    const filtered = templateList.map((t, i) => Object.assign({}, t, { idx: i })).filter(t =>
+      !q || t.label.toLowerCase().includes(q) || t.kode.toLowerCase().includes(q) ||
+      t.nama.toLowerCase().includes(q) || t.alamat.toLowerCase().includes(q)
+    );
+    el.innerHTML = filtered.map(t => `
+      <div class="list-item-pill">
+        <div style="flex: 1; min-width: 0; cursor: pointer;" onclick="applyTemplate(${t.idx})">
+          <div style="font-size: 13px; font-weight: 700; color: #0F172A; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">${t.label}</div>
+          <div style="font-size: 10px; color: #64748B; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">${t.kode} • ${t.nama}</div>
+        </div>
+        <button type="button" class="btn-edit-pill" onclick="openTemplateModal(${t.idx})">Edit</button>
+        <button type="button" class="btn-del-circle" onclick="hapusTemplate(${t.idx})">✕</button>
+      </div>
+    `).join("") || `<div style="text-align:center; padding: 20px; font-size:12px; color:#94A3B8;">Tidak ada template cocok.</div>`;
+  }
+
+  function applyTemplate(idx) {
+    const t = templateList[idx];
+    if (!t) return;
+    applySpbuObj({ kode: t.kode, nama: t.nama, alamat: t.alamat, footer: t.footer || "", wilayah: t.label });
+    switchTab("print");
+    showToast("Template dipakai: " + t.label);
+  }
+
+  function openTemplateModal(idx = null) {
+    document.getElementById("edit-tpl-idx").value = idx === null ? "" : idx;
+    document.getElementById("modal-tpl-title").textContent = idx === null ? "Tambah Template SPBU" : "Edit Template SPBU";
+    if (idx !== null && templateList[idx]) {
+      const t = templateList[idx];
+      document.getElementById("mt-label").value = t.label;
+      document.getElementById("mt-kode").value = t.kode;
+      document.getElementById("mt-nama").value = t.nama;
+      document.getElementById("mt-alamat").value = t.alamat;
+      document.getElementById("mt-footer").value = t.footer || "";
+    } else {
+      ["mt-label", "mt-kode", "mt-nama", "mt-alamat", "mt-footer"].forEach(id => document.getElementById(id).value = "");
+    }
+    openModal("modal-template");
+  }
+
+  function saveTemplateModal() {
+    const idx = document.getElementById("edit-tpl-idx").value;
+    const obj = {
+      label: document.getElementById("mt-label").value.trim() || document.getElementById("mt-nama").value.trim(),
+      kode: document.getElementById("mt-kode").value.trim(),
+      nama: document.getElementById("mt-nama").value.trim().toUpperCase(),
+      alamat: document.getElementById("mt-alamat").value.trim().toUpperCase(),
+      footer: document.getElementById("mt-footer").value.trim()
+    };
+    if (!obj.nama) { showToast("Nama SPBU wajib diisi!"); return; }
+    if (idx === "") templateList.unshift(obj);
+    else templateList[Number(idx)] = obj;
+    saveTemplateStorage();
+    renderTemplateTab();
+    closeModal("modal-template");
+    showToast("Template SPBU disimpan!");
+  }
+
+  function hapusTemplate(i) {
+    if (templateList.length <= 1) { showToast("Minimal harus ada 1 template!"); return; }
+    templateList.splice(i, 1);
+    saveTemplateStorage();
+    renderTemplateTab();
+    showToast("Template dihapus");
+  }
+
+  // =========================================================================
+  // 10. CETAK THERMAL 58MM (RAWBT, WEB BLUETOOTH, BROWSER, PNG, COPY)
+  // =========================================================================
+  function buildEscPosBytes(lines, bigTitle = "", includeLogoBitmap = false) {
+    const bytes = [];
+    const pushStr = s => {
+      for (let i = 0; i < s.length; i++) {
+        const c = s.charCodeAt(i);
+        bytes.push(c < 128 ? c : 63);
+      }
+    };
+    bytes.push(0x1B, 0x40); // ESC @ Init
+    bytes.push(0x1B, 0x4D, 0x00); // Font A
+    if (includeLogoBitmap && settings.printLogo !== false) {
+      const logoBytes = getLogoEscPosRasterBytes();
+      for (let i = 0; i < logoBytes.length; i++) bytes.push(logoBytes[i]);
+    } else if (bigTitle) {
+      bytes.push(0x1B, 0x61, 0x01); // Center
+      if (settings.boldHdr) bytes.push(0x1B, 0x45, 0x01); // Bold
+      bytes.push(0x1D, 0x21, 0x11); // Double W/H
+      pushStr(bigTitle + "\n");
+      bytes.push(0x1D, 0x21, 0x00);
+      bytes.push(0x1B, 0x45, 0x00);
+      bytes.push(0x1B, 0x61, 0x00); // Left
+    }
+    pushStr(lines.join("\n") + "\n".repeat(1 + (settings.feed || 3)));
+    bytes.push(0x1D, 0x56, 0x41, 0x03); // Partial cut
+    return new Uint8Array(bytes);
+  }
+
+  function bytesToBase64(uint8) {
+    let bin = "";
+    for (let i = 0; i < uint8.length; i++) bin += String.fromCharCode(uint8[i]);
+    return btoa(bin);
+  }
+
+  function updateNativeBtStatus() {
+    const el = document.getElementById("native-bt-status");
+    if (!el) return;
+    if (savedPrinterAddress) {
+      el.textContent = (savedPrinterName || "Printer") + " (" + savedPrinterAddress + ")";
+    } else {
+      el.textContent = "Belum memilih printer";
+    }
+  }
+
+  async function pilihPrinterNative() {
+    if (!window.Capacitor || !window.Capacitor.Plugins || !window.Capacitor.Plugins.BluetoothPrinter) {
+      showToast("Fitur Direct BT hanya berjalan di aplikasi APK!");
+      return false;
+    }
+    try {
+      const res = await window.Capacitor.Plugins.BluetoothPrinter.getPairedDevices();
+      if (!res.devices || res.devices.length === 0) {
+        showToast("Belum ada printer di-pairing di Pengaturan Bluetooth HP.");
+        return false;
+      }
+      const daftar = res.devices.map((d, i) => `${i + 1}. ${d.name || "Unknown"} (${d.address})`).join("\n");
+      const pilih = prompt("Pilih nomor printer Bluetooth:\n" + daftar, "1");
+      if (!pilih) return false;
+      const idx = parseInt(pilih, 10) - 1;
+      if (res.devices[idx]) {
+        savedPrinterAddress = res.devices[idx].address;
+        savedPrinterName = res.devices[idx].name || "Printer BT";
+        localStorage.setItem("spbu_bt_address", savedPrinterAddress);
+        localStorage.setItem("spbu_bt_name", savedPrinterName);
+        updateNativeBtStatus();
+        showToast("Printer dipilih: " + savedPrinterName);
+        return true;
+      }
+      showToast("Pilihan tidak valid.");
+      return false;
+    } catch (e) {
+      showToast("Error Bluetooth: " + (e.message || e));
+      return false;
+    }
+  }
+
+  async function sendToPrinter(lines, bigTitle = "", type = "bbm", includeLogoBitmap = false, forceMode = null) {
+    let mode = forceMode || settings.mode || "native_bt";
+    const isApk = !!(window.Capacitor && window.Capacitor.Plugins && window.Capacitor.Plugins.BluetoothPrinter);
+    if (!forceMode && mode === "native_bt" && !isApk) {
+      mode = "rawbt";
+    }
+
+    const bytes = buildEscPosBytes(lines, bigTitle, includeLogoBitmap);
+
+    if (mode === "native_bt") {
+      if (!isApk) {
+        showToast("Mode ini khusus versi APK Android.");
+        return;
+      }
+      if (!savedPrinterAddress) {
+        const ok = await pilihPrinterNative();
+        if (!ok) return;
+      }
+      try {
+        showToast("Mencetak ke " + (savedPrinterName || "printer") + "...");
+        await window.Capacitor.Plugins.BluetoothPrinter.printBase64({
+          address: savedPrinterAddress,
+          data: bytesToBase64(bytes)
+        });
+        showToast("Struk berhasil dicetak!");
+      } catch (e) {
+        showToast("Gagal cetak BT: " + (e.message || e));
+      }
+      return;
+    }
+
+    if (mode === "browser") {
+      printBrowser(type);
+      return;
+    }
+    if (mode === "ble") {
+      if (!bleCharacteristic) {
+        showToast("Printer BLE belum tersambung! Buka tab Connect.");
+        return;
+      }
+      try {
+        const chunk = 100;
+        for (let i = 0; i < bytes.length; i += chunk) {
+          await bleCharacteristic.writeValue(bytes.slice(i, i + chunk));
+        }
+        showToast("Terkirim ke printer BLE!");
+      } catch (e) {
+        showToast("Gagal kirim BLE: " + e.message);
+      }
+      return;
+    }
+    const b64 = bytesToBase64(bytes);
+    window.location.href = "rawbt:base64," + b64;
+    showToast("Mengirim ke RawBT...");
+  }
+
+  function cetakStrukBBM(forceMode = null) {
+    const fmt = document.getElementById("sel-format").value;
+    const isPertamina = (fmt === "pertamina_new" || fmt === "pertamina_reg");
+    const title = isPertamina ? "PERTAMINA" : "";
+    sendToPrinter(generateBBMLines(), title, "bbm", isPertamina, forceMode);
+    if (document.getElementById("chk-auto-op").checked) {
+      setTimeout(() => { acakOperator(); acakNoTrans(); }, 400);
+    }
+  }
+
+  function cetakStrukTol() {
+    sendToPrinter(generateTolLines(), "", "tol", false);
+  }
+
+  function testPrint58() {
+    const w = getLineWidth();
+    const lines = [
+      ...centerLines("TEST PRINT 58MM", w),
+      "-".repeat(w),
+      lrLine("Lebar Karakter", `${w} char`, w),
+      lrLine("Logo Bitmap", settings.printLogo !== false ? "AKTIF" : "NONAKTIF", w),
+      lrLine("Status", "OK / SIAP", w),
+      "-".repeat(w),
+      ...centerLines("Printer Thermal Terhubung!", w)
+    ];
+    sendToPrinter(lines, "PERTAMINA", "bbm", true);
+  }
+
+  async function connectBLE() {
+    if (!navigator.bluetooth) {
+      showToast("Browser tidak mendukung Web Bluetooth.");
+      return;
+    }
+    try {
+      const device = await navigator.bluetooth.requestDevice({
+        acceptAllDevices: true,
+        optionalServices: ["000018f0-0000-1000-8000-00805f9b34fb"]
+      });
+      const server = await device.gatt.connect();
+      const service = await server.getPrimaryService("000018f0-0000-1000-8000-00805f9b34fb");
+      bleCharacteristic = await service.getCharacteristic("00002af1-0000-1000-8000-00805f9b34fb");
+      document.getElementById("ble-status").textContent = "Terhubung: " + (device.name || "Printer BLE");
+      showToast("Terhubung ke " + (device.name || "Printer BLE"));
+    } catch (e) {
+      showToast("Koneksi BLE dibatalkan/gagal.");
+    }
+  }
+
+  function printBrowser(type) {
+    document.getElementById("paper-bbm").classList.toggle("print-target", type === "bbm");
+    document.getElementById("paper-tol").classList.toggle("print-target", type === "tol");
+    window.print();
+  }
+
+  function copyStrukTeks(type) {
+    const text = (type === "tol" ? generateTolLines() : generateBBMLines()).join("\n");
+    const ta = document.createElement("textarea");
+    ta.value = text;
+    ta.style.position = "fixed";
+    ta.style.opacity = "0";
+    document.body.appendChild(ta);
+    ta.select();
+    try {
+      document.execCommand("copy");
+      showToast("Teks struk disalin ke clipboard!");
+    } catch (e) {
+      showToast("Gagal menyalin teks.");
+    }
+    document.body.removeChild(ta);
+  }
+
+  function exportPNG(type) {
+    const lines = type === "tol" ? generateTolLines() : generateBBMLines();
+    const fmt = document.getElementById("sel-format").value;
+    const showLogo = type === "bbm" && settings.printLogo !== false && (fmt === "pertamina_new" || fmt === "pertamina_reg");
+    const canvas = document.getElementById("export-canvas");
+    const ctx = canvas.getContext("2d");
+
+    const width = 384;
+    const lh = 22;
+    let logoBlockH = 0;
+    if (showLogo) {
+      if (customLogoImg) {
+        const sc = Math.min(300 / customLogoImg.width, 84 / customLogoImg.height, 1);
+        logoBlockH = Math.round(customLogoImg.height * sc) + 22;
+      } else {
+        logoBlockH = Math.round((76 / 360) * 290) + 22;
+      }
+    }
+    const headerH = showLogo ? logoBlockH : 18;
+    const height = headerH + lines.length * lh + 30;
+    canvas.width = width;
+    canvas.height = height;
+
+    ctx.fillStyle = "#FFFFFF";
+    ctx.fillRect(0, 0, width, height);
+
+    let y = 26;
+    if (showLogo) {
+      if (customLogoImg) {
+        const sc = Math.min(300 / customLogoImg.width, 84 / customLogoImg.height, 1);
+        const dw = Math.round(customLogoImg.width * sc);
+        const dh = Math.round(customLogoImg.height * sc);
+        ctx.drawImage(customLogoImg, Math.floor((width - dw) / 2), 14, dw, dh);
+        y = dh + 36;
+      } else {
+        const dh = drawDefaultPertaminaLogoToCanvas(ctx, Math.floor((width - 290) / 2), 12, 290);
+        y = dh + 34;
+      }
+    }
+
+    ctx.fillStyle = "#000000";
+    ctx.font = "16px 'Courier New', Courier, monospace";
+    const textWidth = ctx.measureText("0".repeat(32)).width;
+    const startX = Math.max(8, Math.floor((width - textWidth) / 2));
+    lines.forEach(l => { ctx.fillText(l, startX, y); y += lh; });
+    const a = document.createElement("a");
+    a.download = `struk_${type}_${Date.now()}.png`;
+    a.href = canvas.toDataURL("image/png");
+    a.click();
+    showToast("Gambar struk PNG disimpan!");
+  }
+
+  // =========================================================================
+  // 11. INISIALISASI AMAN (TRY-CATCH)
+  // =========================================================================
+  window.addEventListener("DOMContentLoaded", () => {
+    try {
+      loadAllStorage();
+      setWaktuNow();
+      populateProdukSelect();
+      applySpbuObj(Object.assign({ footer: "" }, SPBU_DATABASE[0]));
+      onFormatChange();
+      updateTolPreview();
+    } catch (err) {
+      console.error("Init error:", err);
+    }
+  });
+</script>
+</body>
+</html>
