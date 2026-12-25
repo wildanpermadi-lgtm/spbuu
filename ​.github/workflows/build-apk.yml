@@ -1,0 +1,78 @@
+name: Build Direct Print APK
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [ main, master ]
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repo
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Setup Java
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 17
+
+      - name: Init Capacitor & Inject Native Bluetooth
+        run: |
+          npm init -y
+          npm install @capacitor/core@6 @capacitor/cli@6 @capacitor/android@6
+          npx cap init "Struk SPBU 58mm" "com.example.struk58mm" --web-dir www
+          npx cap add android
+
+          # 1. Copy Custom Plugin Java
+          cp native-files/BluetoothPrinterPlugin.java android/app/src/main/java/com/example/struk58mm/
+
+          # 2. Daftarkan plugin di MainActivity.java
+          cat << 'EOF' > android/app/src/main/java/com/example/struk58mm/MainActivity.java
+          package com.example.struk58mm;
+
+          import android.os.Bundle;
+          import com.getcapacitor.BridgeActivity;
+
+          public class MainActivity extends BridgeActivity {
+              @Override
+              public void onCreate(Bundle savedInstanceState) {
+                  registerPlugin(BluetoothPrinterPlugin.class);
+                  super.onCreate(savedInstanceState);
+              }
+          }
+          EOF
+
+          # 3. Tambahkan Permission Bluetooth ke AndroidManifest.xml
+          python3 -c '
+          path = "android/app/src/main/AndroidManifest.xml"
+          with open(path, "r") as f:
+              txt = f.read()
+          perms = """    <uses-permission android:name="android.permission.BLUETOOTH" android:maxSdkVersion="30" />
+              <uses-permission android:name="android.permission.BLUETOOTH_ADMIN" android:maxSdkVersion="30" />
+              <uses-permission android:name="android.permission.BLUETOOTH_CONNECT" />
+              <uses-permission android:name="android.permission.BLUETOOTH_SCAN" android:usesPermissionFlags="neverForLocation" />"""
+          txt = txt.replace("<application", perms + "\n\n    <application", 1)
+          with open(path, "w") as f:
+              f.write(txt)
+          '
+
+          npx cap sync android
+
+      - name: Build Debug APK
+        run: |
+          cd android
+          chmod +x gradlew
+          ./gradlew assembleDebug
+
+      - name: Upload APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: struk-spbu-direct-bt
+          path: android/app/build/outputs/apk/debug/app-debug.apk
